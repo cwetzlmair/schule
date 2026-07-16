@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Notenrechner auf Basis eines frei wählbaren Punkteschlüssels">
+  <title>Notenrechner</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #657086;
+      --primary: #3157c8;
+      --primary-dark: #2544a4;
+      --line: #dfe5ef;
+      --good: #177245;
+      --warn: #a15c00;
+      --bad: #b42318;
+      --shadow: 0 18px 45px rgba(35, 53, 90, .12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, #e8eeff 0, var(--bg) 42%, #edf2f7 100%);
+    }
+    .page { width: min(1040px, calc(100% - 32px)); margin: 48px auto; }
+    header { text-align: center; margin-bottom: 28px; }
+    h1 { margin: 0 0 8px; font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.04em; }
+    header p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, .8fr); gap: 24px; align-items: start; }
+    .card { background: var(--card); border: 1px solid rgba(223,229,239,.8); border-radius: 20px; box-shadow: var(--shadow); padding: 28px; }
+    h2 { font-size: 1.2rem; margin: 0 0 20px; }
+    .field { margin-bottom: 20px; }
+    label { display: block; font-weight: 700; margin-bottom: 8px; }
+    .hint { color: var(--muted); font-size: .9rem; margin: 6px 0 0; }
+    input {
+      width: 100%; border: 1px solid #cbd4e2; border-radius: 12px; padding: 13px 14px;
+      font: inherit; color: var(--text); background: #fbfcfe; outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(49,87,200,.13); }
+    input[aria-invalid="true"] { border-color: var(--bad); }
+    button {
+      width: 100%; border: 0; border-radius: 12px; padding: 14px 18px; font: inherit;
+      font-weight: 800; color: white; background: var(--primary); cursor: pointer;
+      transition: transform .1s, background .15s;
+    }
+    button:hover { background: var(--primary-dark); }
+    button:active { transform: translateY(1px); }
+    .result {
+      margin-top: 24px; padding: 22px; border-radius: 16px; background: #eef3ff;
+      border: 1px solid #d5e0ff; text-align: center; min-height: 132px;
+      display: grid; place-items: center;
+    }
+    .result small { display: block; color: var(--muted); margin-bottom: 5px; }
+    .grade { font-size: 2rem; font-weight: 850; letter-spacing: -.025em; }
+    .percent { color: var(--muted); margin-top: 4px; }
+    .error { color: var(--bad); font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    th, td { padding: 11px 8px; text-align: left; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+    td:nth-child(2), th:nth-child(2) { text-align: center; }
+    tr.active td { color: var(--primary-dark); font-weight: 800; background: #eef3ff; }
+    tr.active td:first-child { border-radius: 8px 0 0 8px; }
+    tr.active td:last-child { border-radius: 0 8px 8px 0; }
+    footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 22px; }
+    @media (max-width: 760px) {
+      .page { margin: 28px auto; }
+      .layout { grid-template-columns: 1fr; }
+      .card { padding: 22px; border-radius: 16px; }
+    }
+    @media print {
+      body { background: white; }
+      .page { width: 100%; margin: 0; }
+      .card { box-shadow: none; }
+      button { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Notenrechner</h1>
+      <p>Punkte eingeben und Note sofort berechnen.</p>
+    </header>
+
+    <div class="layout">
+      <section class="card" aria-labelledby="rechner-title">
+        <h2 id="rechner-title">Berechnung</h2>
+        <form id="gradeForm" novalidate>
+          <div class="field">
+            <label for="maxPoints">Maximal erreichbare Punkte</label>
+            <input id="maxPoints" name="maxPoints" type="number" min="0.01" step="any" value="54" inputmode="decimal" required>
+          </div>
+          <div class="field">
+            <label for="points">Erreichte Punkte</label>
+            <input id="points" name="points" type="number" min="0" step="any" value="27" inputmode="decimal" required>
+            <p class="hint">Die erreichten Punkte dürfen die Maximalpunkte nicht überschreiten.</p>
+          </div>
+          <button type="submit">Note berechnen</button>
+        </form>
+
+        <div id="result" class="result" aria-live="polite">
+          <div>
+            <small>Deine Note</small>
+            <div id="grade" class="grade">Nicht genügend (5)</div>
+            <div id="percent" class="percent">50,0 % erreicht</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card" aria-labelledby="key-title">
+        <h2 id="key-title">Notenschlüssel</h2>
+        <table>
+          <thead><tr><th>ab</th><th>Note</th><th>Bezeichnung</th></tr></thead>
+          <tbody id="gradeKey">
+            <tr data-min="0.88"><td>88,0 %</td><td>1</td><td>Sehr gut</td></tr>
+            <tr data-min="0.76"><td>76,0 %</td><td>2</td><td>Gut</td></tr>
+            <tr data-min="0.63"><td>63,0 %</td><td>3</td><td>Befriedigend</td></tr>
+            <tr data-min="0.505"><td>50,5 %</td><td>4</td><td>Genügend</td></tr>
+            <tr data-min="0"><td>0,0 %</td><td>5</td><td>Nicht genügend</td></tr>
+          </tbody>
+        </table>
+      </aside>
+    </div>
+   <footer>&copy; <span id="jahr">2026</span> Wetzlmair</footer>
+  </main>
+
+  <script>
+    const thresholds = [
+      { min: 0.88, number: 1, label: "Sehr gut" },
+      { min: 0.76, number: 2, label: "Gut" },
+      { min: 0.63, number: 3, label: "Befriedigend" },
+      { min: 0.505, number: 4, label: "Genügend" },
+      { min: 0, number: 5, label: "Nicht genügend" }
+    ];
+
+    const form = document.getElementById("gradeForm");
+    const maxInput = document.getElementById("maxPoints");
+    const pointsInput = document.getElementById("points");
+    const gradeEl = document.getElementById("grade");
+    const percentEl = document.getElementById("percent");
+    const resultEl = document.getElementById("result");
+
+    function calculate() {
+      const max = Number(maxInput.value);
+      const points = Number(pointsInput.value);
+      maxInput.setAttribute("aria-invalid", "false");
+      pointsInput.setAttribute("aria-invalid", "false");
+
+      let message = "";
+      if (!Number.isFinite(max) || max <= 0) {
+        message = "Bitte gib Maximalpunkte größer als 0 ein.";
+        maxInput.setAttribute("aria-invalid", "true");
+      } else if (!Number.isFinite(points) || points < 0) {
+        message = "Bitte gib eine gültige, nicht negative Punktezahl ein.";
+        pointsInput.setAttribute("aria-invalid", "true");
+      } else if (points > max) {
+        message = "Die erreichten Punkte dürfen nicht höher als die Maximalpunkte sein.";
+        pointsInput.setAttribute("aria-invalid", "true");
+      }
+
+      if (message) {
+        resultEl.innerHTML = `<div class="error">${message}</div>`;
+        document.querySelectorAll("#gradeKey tr").forEach(row => row.classList.remove("active"));
+        return;
+      }
+
+      const ratio = points / max;
+      const result = thresholds.find(item => ratio >= item.min);
+      resultEl.innerHTML = `<div><small>Deine Note</small><div id="grade" class="grade">${result.label} (${result.number})</div><div id="percent" class="percent">${(ratio * 100).toLocaleString("de-AT", {minimumFractionDigits: 1, maximumFractionDigits: 2})} % erreicht</div></div>`;
+      document.querySelectorAll("#gradeKey tr").forEach(row => {
+        row.classList.toggle("active", Number(row.dataset.min) === result.min);
+      });
+    }
+
+    form.addEventListener("submit", event => { event.preventDefault(); calculate(); });
+    maxInput.addEventListener("input", calculate);
+    pointsInput.addEventListener("input", calculate);
+    calculate();
+  </script>
+</body>
+</html>

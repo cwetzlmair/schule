@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notenrechner 10-Min-Abschrift</title>
+<style>
+:root{--blue:#2356b6;--blue2:#173b80;--ink:#172033;--muted:#647087;--bg:#f3f6fb;--card:#fff;--line:#dce3ee;--red:#b42318;--green:#157347;--shadow:0 18px 45px rgba(35,55,90,.12)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(circle at top,#e5edff 0,var(--bg) 45%,#edf2f7 100%)}
+main{width:min(920px,calc(100% - 30px));margin:42px auto 24px}header{text-align:center;margin-bottom:26px}h1{margin:0 0 8px;font-size:clamp(2rem,5vw,3rem);letter-spacing:-.04em}header p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}.card{background:var(--card);border:1px solid rgba(220,227,238,.9);border-radius:20px;padding:26px;box-shadow:var(--shadow)}h2{margin:0 0 20px;font-size:1.2rem}.field{margin-bottom:18px}label{display:block;font-weight:750;margin-bottom:7px}select,input{width:100%;padding:12px 13px;border:1px solid #c9d3e2;border-radius:11px;background:#fbfcfe;color:var(--ink);font:inherit;outline:none}select:focus,input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(35,86,182,.13)}input[aria-invalid=true]{border-color:var(--red)}
+.result{margin-top:22px;padding:21px;border-radius:15px;background:#eef3ff;border:1px solid #d5e1ff;text-align:center}.result small{display:block;color:var(--muted)}.grade{font-size:2.4rem;font-weight:850;color:var(--blue2);line-height:1.15;margin:3px 0}.grade.bad{color:var(--red)}
+.stats{display:grid;gap:2px}.row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.row span{color:var(--muted)}.row strong{text-align:right}.info{margin-top:18px;padding:15px;border-radius:12px;background:#f7f9fc;color:var(--muted);font-size:.92rem;line-height:1.5}.error{color:var(--red);font-weight:700;margin-top:12px;min-height:22px}
+footer{text-align:center;color:var(--muted);font-size:.86rem;margin:22px 0} @media(max-width:720px){main{margin-top:25px}.grid{grid-template-columns:1fr}.card{padding:21px;border-radius:16px}}@media print{body{background:white}.card{box-shadow:none}main{width:100%;margin:0}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Notenrechner</h1><p>10-Minuten-Abschrift</p></header>
+<div class="grid">
+<section class="card" aria-labelledby="eingabe"><h2 id="eingabe">Eingaben</h2>
+<div class="field"><label for="klasse">Klasse auswählen</label><select id="klasse">
+<option value="1500">1./2. Semester HAK/HAS</option><option value="1600">3. Semester HAS</option><option value="1800">3. Semester HAK</option><option value="1800">4. Semester HAS</option><option value="1900" selected>4. Semester HAK</option><option value="2000">5. Semester HAS</option><option value="2100">5. Semester HAK</option><option value="2000">6. Semester HAS</option><option value="2200">6. Semester HAK</option>
+</select></div>
+<div class="field"><label for="anschlaege">Anschläge</label><input id="anschlaege" type="number" min="1" step="1" value="1960" inputmode="numeric"></div>
+<div class="field"><label for="fehler">Fehler</label><input id="fehler" type="number" min="0" step="1" value="1" inputmode="numeric"></div>
+<div id="meldung" class="error" aria-live="polite"></div>
+<div class="result" aria-live="polite"><small>Note</small><div id="note" class="grade">1</div><div id="urteil">Sehr gut</div></div>
+</section>
+<aside class="card" aria-labelledby="auswertung"><h2 id="auswertung">Auswertung</h2><div class="stats">
+<div class="row"><span>Mindestanschläge</span><strong id="minimum">1.900</strong></div>
+<div class="row"><span>Zusatzfehler</span><strong id="zusatz">0</strong></div>
+<div class="row"><span>Fehler gesamt</span><strong id="gesamt">1</strong></div>
+<div class="row"><span>Fehlerprozent</span><strong id="prozent">0,051 %</strong></div>
+</div><div class="info"><strong>Erläuterung:</strong><br>Je 100 nicht erreichte Anschläge wird ein zusätzlicher Fehler angerechnet.<br><br><strong>Formel:</strong> Fehler gesamt × 100 ÷ Anschläge</div></aside>
+</div>
+<footer>&copy; <span id="jahr">2026</span> Wetzlmair</footer>
+</main>
+<script>
+const klasse=document.getElementById('klasse'), anschlaege=document.getElementById('anschlaege'), fehler=document.getElementById('fehler');
+const fmt=new Intl.NumberFormat('de-AT');
+function excelRound(x){return Math.floor(x+0.5)}
+function bezeichnung(n){return ({1:'Sehr gut',2:'Gut',3:'Befriedigend',4:'Genügend',5:'Nicht genügend'})[n]}
+function berechnen(){
+ const min=Number(klasse.value), a=Number(anschlaege.value), f=Number(fehler.value), msg=document.getElementById('meldung');
+ anschlaege.setAttribute('aria-invalid','false');fehler.setAttribute('aria-invalid','false');msg.textContent='';
+ if(!Number.isFinite(a)||a<=0||!Number.isInteger(a)){msg.textContent='Bitte eine positive ganze Zahl bei den Anschlägen eingeben.';anschlaege.setAttribute('aria-invalid','true');return}
+ if(!Number.isFinite(f)||f<0||!Number.isInteger(f)){msg.textContent='Bitte eine nicht negative ganze Fehlerzahl eingeben.';fehler.setAttribute('aria-invalid','true');return}
+ const zusatz=Math.max(0,Math.ceil((min-a)/100)), gesamt=f+zusatz, p=gesamt*100/a;
+ let note=p>=0.4566666666666?5:(p<0.1?1:excelRound(p*10)); note=Math.max(1,Math.min(5,note));
+ document.getElementById('minimum').textContent=fmt.format(min);document.getElementById('zusatz').textContent=fmt.format(zusatz);document.getElementById('gesamt').textContent=fmt.format(gesamt);document.getElementById('prozent').textContent=p.toLocaleString('de-AT',{minimumFractionDigits:3,maximumFractionDigits:3})+' %';
+ const n=document.getElementById('note');n.textContent=note;n.classList.toggle('bad',note===5);document.getElementById('urteil').textContent=bezeichnung(note);
+}
+[klasse,anschlaege,fehler].forEach(e=>e.addEventListener('input',berechnen));document.getElementById('jahr').textContent=new Date().getFullYear();berechnen();
+</script>
+</body></html>
