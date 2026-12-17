@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die große Weihnachts-Flussüberquerung</title>
+<meta name="description" content="Ein weihnachtliches Logikrätsel nach dem Vorbild des japanischen IQ-Tests: Bringe alle acht über den Eisfluss zur Weihnachtsfeier!">
+<style>
+  :root{
+    --red:#c0182a; --red-d:#8e0f1d; --green:#1d7a3c; --green-d:#125428; --gold:#f2c14e;
+    --navy:#0d1b3d; --ink:#2a2118; --paper:#fffaf0; --snow:#f6fbff;
+    --chip-h:42px; --gap:6px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:radial-gradient(ellipse at top,#1d3770 0%,var(--navy) 55%,#060d22 100%) fixed;
+    min-height:100vh;
+  }
+  #bgsnow{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:18px 14px 40px}
+  header{text-align:center;color:#fff;margin-bottom:14px}
+  h1{
+    font-family:Georgia,"Times New Roman",serif;font-weight:700;
+    font-size:clamp(1.45rem,4.2vw,2.5rem);margin:0;letter-spacing:.5px;
+    text-shadow:0 2px 0 var(--red-d),0 0 18px rgba(242,193,78,.45);
+  }
+  header p{margin:6px 0 0;color:#c9d6f2;font-size:clamp(.85rem,2.2vw,1rem)}
+
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+  @media (max-width:900px){.layout{grid-template-columns:1fr}}
+
+  .card{background:var(--paper);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:14px}
+
+  /* ---------- Spielfeld ---------- */
+  .board{
+    position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr);
+    border-radius:14px;overflow:hidden;border:3px solid #b9d0e8;
+    user-select:none;-webkit-user-select:none;
+  }
+  .bank{
+    background:linear-gradient(180deg,#ffffff 0%,#e3eefa 100%);
+    padding:8px 8px 10px;position:relative;
+  }
+  .bank .label{
+    text-align:center;font-weight:700;color:#1e3c6e;font-size:clamp(.78rem,2vw,1rem);
+    height:28px;line-height:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .slot{height:var(--chip-h);margin-top:var(--gap)}
+
+  .river{
+    position:relative;overflow:hidden;
+    background:linear-gradient(90deg,#d6e9fa 0,#d6e9fa 7px,#2f66b0 7px,#3f86d0 40%,#64a8e6 60%,#2f66b0 calc(100% - 7px),#d6e9fa calc(100% - 7px));
+  }
+  .river::before{ /* fliessende Wellen */
+    content:"";position:absolute;inset:0 7px;opacity:.45;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='70'%3E%3Cpath d='M8 20 q10 -7 20 0 t20 0' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M66 52 q8 -6 16 0 t16 0' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-size:120px 70px;animation:flow 9s linear infinite;
+  }
+  @keyframes flow{from{background-position:0 0}to{background-position:0 280px}}
+  .floe{
+    position:absolute;background:#f2f8ff;border:1px solid #bcd6ef;border-radius:50%;
+    box-shadow:inset -3px -3px 0 rgba(150,190,230,.5);animation:drift linear infinite;
+  }
+  @keyframes drift{from{transform:translateY(-60px)}to{transform:translateY(560px)}}
+  .flake{position:absolute;color:#e8f3ff;font-size:14px;opacity:.85;animation:spin 7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .river-label{
+    position:absolute;left:0;right:0;bottom:6px;text-align:center;color:#eaf4ff;font-weight:700;
+    font-size:clamp(.7rem,1.8vw,.9rem);text-shadow:0 1px 2px rgba(0,0,0,.35);pointer-events:none
+  }
+  .river-cap{
+    position:absolute;left:0;right:0;top:0;height:28px;line-height:28px;text-align:center;
+    color:#eaf4ff;font-size:clamp(.66rem,1.7vw,.82rem);opacity:.9;pointer-events:none
+  }
+
+  .raft{
+    position:absolute;top:50%;width:62%;left:6%;
+    transform:translateY(-50%);
+    padding:9px 8px;border-radius:12px;
+    background:repeating-linear-gradient(90deg,#a8713a 0 18px,#94602d 18px 20px);
+    border:3px solid #5f3a17;box-shadow:0 6px 0 rgba(0,0,0,.18),0 10px 18px rgba(0,0,0,.3);
+    transition:left .95s cubic-bezier(.45,.05,.4,1);
+  }
+  .raft.right{left:32%}
+  .raft.sailing{animation:bob .48s ease-in-out infinite alternate}
+  @keyframes bob{from{transform:translateY(-50%) rotate(-1.6deg)}to{transform:translateY(calc(-50% + 3px)) rotate(1.6deg)}}
+  .raft.shake{animation:shake .45s}
+  @keyframes shake{0%,100%{transform:translateY(-50%)}20%,60%{transform:translateY(-50%) translateX(-7px)}40%,80%{transform:translateY(-50%) translateX(7px)}}
+  .seat{height:var(--chip-h);border-radius:10px;background:rgba(255,255,255,.14);border:2px dashed rgba(255,235,200,.55)}
+  .seat+.seat{margin-top:var(--gap)}
+
+  .chip{
+    width:100%;height:100%;border:2px solid #fff;border-radius:12px;cursor:pointer;
+    display:flex;align-items:center;gap:6px;padding:0 8px;color:#fff;font:inherit;font-weight:700;
+    font-size:clamp(.66rem,1.55vw,.92rem);text-align:left;
+    box-shadow:0 3px 0 rgba(0,0,0,.2);transition:transform .12s, filter .12s;
+    animation:pop .22s ease-out;
+  }
+  .chip:hover{transform:translateY(-2px);filter:brightness(1.08)}
+  .chip:active{transform:translateY(1px)}
+  .chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .chip .e{font-size:1.35em;line-height:1;flex:none}
+  .chip .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .short{display:none}
+  @media (max-width:560px){
+    :root{--chip-h:38px;--gap:5px}
+    .card{padding:10px}
+    .board{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .bank{padding:6px 5px 8px}
+    .raft{width:88%;left:3%;padding:6px 4px}
+    .raft.right{left:9%}
+    .chip{padding:0 4px;gap:3px;font-size:.72rem;border-radius:10px}
+    .chip .e{font-size:1.15em}
+    .long{display:none}.short{display:inline}
+    .river-cap{display:none}
+    .seat .chip{font-size:.66rem;padding:0 3px}
+  }
+  @keyframes pop{from{transform:scale(.8);opacity:.3}to{transform:scale(1);opacity:1}}
+  .g-eltern{background:linear-gradient(180deg,#d9283b,#a8121f)}
+  .g-wichtel{background:linear-gradient(180deg,#2a9a50,#17692f)}
+  .g-engerl{background:linear-gradient(180deg,#f0be3c,#d49a14);color:#4a3100;border-color:#fff7dc}
+  .g-niko{background:linear-gradient(180deg,#7a49b8,#552c8c)}
+  .g-krampus{background:linear-gradient(180deg,#4a3326,#2a1a12)}
+  .chip.dance{animation:dance .5s ease-in-out infinite alternate}
+  @keyframes dance{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-9px) rotate(3deg)}}
+
+  .controls{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+  .btn{
+    border:0;border-radius:12px;padding:11px 20px;font:inherit;font-weight:700;font-size:1.02rem;color:#fff;cursor:pointer;
+    box-shadow:0 4px 0 rgba(0,0,0,.25);transition:transform .1s, filter .1s
+  }
+  .btn:hover{filter:brightness(1.08)} .btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+  .btn:disabled{filter:grayscale(.6) brightness(.9);cursor:default}
+  .btn.go{background:var(--green)} .btn.reset{background:var(--red)}
+  .btn.gold{background:var(--gold);color:#4a3100}
+  .status{
+    margin-top:12px;background:#fff6db;border:2px solid #ecd28a;border-radius:12px;padding:9px 12px;
+    display:flex;gap:12px;align-items:center;font-size:.95rem;min-height:46px
+  }
+  .status .count{flex:none;font-weight:800;color:var(--red-d);border-right:2px solid #ecd28a;padding-right:12px}
+
+  /* ---------- Regeln ---------- */
+  .rules h2{margin:0 0 6px;font-family:Georgia,serif;color:var(--red-d);font-size:1.3rem}
+  .rules p{margin:6px 0}
+  .rules ul{margin:8px 0;padding-left:20px}
+  .rules li{margin:6px 0}
+  .rules .note{font-size:.88rem;color:#6b5a45;font-style:italic}
+  .rules .cast{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;font-size:.9rem;margin:8px 0}
+  .rules .goal{margin-top:10px;padding:8px 10px;border-radius:10px;background:#fdeaea;color:var(--red-d);font-weight:700;font-size:.92rem}
+
+  /* ---------- Sieg ---------- */
+  #night{position:absolute;inset:0;background:#0a1637;opacity:0;pointer-events:none;transition:opacity 1.2s;z-index:5}
+  #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:7}
+  .board.won .chip{position:relative;z-index:6}
+  .board.won .raft{z-index:6}
+  #banner{
+    position:absolute;left:50%;top:50%;z-index:8;width:min(92%,420px);
+    transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none;
+    background:linear-gradient(180deg,#d42234,#9e1222);color:#fff;text-align:center;
+    border:4px solid var(--gold);border-radius:18px;padding:16px 14px 14px;
+    box-shadow:0 0 0 4px rgba(255,255,255,.25),0 18px 40px rgba(0,0,0,.45);
+  }
+  #banner.show{animation:bannerIn .9s cubic-bezier(.2,1.6,.4,1) forwards;pointer-events:auto}
+  @keyframes bannerIn{0%{transform:translate(-50%,-50%) scale(0) rotate(-8deg);opacity:0}100%{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1}}
+  #banner h3{margin:0;font-family:Georgia,serif;font-size:clamp(1.3rem,3.6vw,1.9rem);text-shadow:0 2px 0 rgba(0,0,0,.25)}
+  #banner p{margin:6px 0}
+  #banner .best{color:var(--gold);font-weight:800}
+  #banner .btn{margin-top:6px}
+
+  /* ---------- Dialog ---------- */
+  dialog{border:0;border-radius:18px;padding:0;max-width:min(92vw,440px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  dialog::backdrop{background:rgba(8,16,40,.55)}
+  .dlg-head{background:var(--red);color:#fff;padding:12px 18px;font-weight:800;font-size:1.15rem}
+  .dlg-body{padding:16px 18px 6px;line-height:1.45}
+  .dlg-foot{padding:10px 18px 16px;text-align:right}
+  footer{text-align:center;color:#9fb1d8;font-size:.8rem;margin-top:22px}
+  @media (prefers-reduced-motion:reduce){
+    .river::before,.floe,.flake,.raft.sailing,.chip.dance{animation:none}
+    .raft{transition:none}
+  }
+</style>
+</head>
+<body>
+<canvas id="bgsnow" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header>
+    <h1>🎄 Die große Weihnachts-Flussüberquerung 🎄</h1>
+    <p>Ein Logikrätsel nach dem Vorbild des berühmten japanischen IQ-Tests</p>
+  </header>
+
+  <div class="layout">
+    <section class="card">
+      <div class="board" id="board">
+        <div class="bank" id="bankL"><div class="label"><span class="long">🏠 Wichteldorf</span><span class="short">🏠 Dorf</span></div><div id="slotsL"></div></div>
+        <div class="river" id="river">
+          <div class="river-cap">Floß: max. 2 Personen</div>
+          <div class="raft" id="raft"><div class="seat" id="seat0"></div><div class="seat" id="seat1"></div></div>
+          <div class="river-label">❄ Der Eisfluss ❄</div>
+        </div>
+        <div class="bank" id="bankR"><div class="label"><span class="long">🎁 Weihnachtsfeier</span><span class="short">🎁 Feier</span></div><div id="slotsR"></div></div>
+        <div id="night"></div>
+        <canvas id="fx"></canvas>
+        <div id="banner" role="status" aria-live="polite">
+          <h3>🎄 Frohe Weihnachten! 🎄</h3>
+          <p id="bannerText"></p>
+          <p class="best" id="bannerBest"></p>
+          <button class="btn gold" id="again">Nochmal spielen</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn go" id="go">⛵ Übersetzen</button>
+        <button class="btn reset" id="reset">🔄 Neues Spiel</button>
+      </div>
+      <div class="status" aria-live="polite"><span class="count" id="count">Überfahrten: 0</span><span id="msg"></span></div>
+    </section>
+
+    <aside class="card rules">
+      <h2>📜 So geht's</h2>
+      <p>Im Wichteldorf ist alles bereit, doch die Weihnachtsfeier ist am anderen Ufer des Eisflusses. Bringe alle acht hinüber!</p>
+      <div class="cast">
+        <span>🎅 Weihnachtsmann</span><span>🤶 Weihnachtsfrau</span>
+        <span>🧝 Wichtel Toni</span><span>🧝 Wichtel Sepp</span>
+        <span>👼 Engerl Lisi</span><span>👼 Engerl Resi</span>
+        <span>📖 Nikolaus</span><span>😈 Krampus</span>
+      </div>
+      <ul>
+        <li>Auf dem Floß haben höchstens <b>2 Personen</b> Platz.</li>
+        <li>Nur <b>Weihnachtsmann</b>, <b>Weihnachtsfrau</b> und <b>Nikolaus</b> können das Floß steuern.</li>
+        <li>Der Weihnachtsmann darf nicht bei den Engerln sein, wenn die Weihnachtsfrau nicht dabei ist.</li>
+        <li>Die Weihnachtsfrau darf nicht bei den Wichteln sein, wenn der Weihnachtsmann nicht dabei ist.</li>
+        <li>Der Krampus darf ohne den Nikolaus bei niemandem sein.</li>
+      </ul>
+      <p class="note">Die Regeln gelten an beiden Ufern und auf dem Floß. Wer auf dem Floß sitzt, gehört zu dem Ufer, an dem das Floß gerade liegt.</p>
+      <p><b>Figur antippen</b> = ein- oder aussteigen<br><b>⛵ Übersetzen</b> = das Floß fährt los</p>
+      <div class="goal">⭐ Die beste Lösung schafft es mit 17 Überfahrten!</div>
+    </aside>
+  </div>
+  <footer>Ein weihnachtliches Logikrätsel · Frohe Weihnachten!</footer>
+</div>
+
+<dialog id="dlg">
+  <div class="dlg-head">✋ Halt! Das geht nicht!</div>
+  <div class="dlg-body"><p id="dlgText"></p><p class="note" style="color:#6b5a45;font-size:.9rem">Das Floß bleibt hier. Ändere die Besetzung und versuche es noch einmal.</p></div>
+  <div class="dlg-foot"><button class="btn go" id="dlgOk">Okay, ich probiere es anders</button></div>
+</dialog>
+
+<script>
+(() => {
+  const FIG = [
+    {e:"🎅", n:"Weihnachtsmann", s:"W.-Mann",  g:"g-eltern",  drv:true},
+    {e:"🤶", n:"Weihnachtsfrau", s:"W.-Frau",  g:"g-eltern",  drv:true},
+    {e:"🧝", n:"Wichtel Toni",   s:"Toni",     g:"g-wichtel"},
+    {e:"🧝", n:"Wichtel Sepp",   s:"Sepp",     g:"g-wichtel"},
+    {e:"👼", n:"Engerl Lisi",    s:"Lisi",     g:"g-engerl"},
+    {e:"👼", n:"Engerl Resi",    s:"Resi",     g:"g-engerl"},
+    {e:"📖", n:"Nikolaus",       s:"Nikolaus", g:"g-niko",    drv:true},
+    {e:"😈", n:"Krampus",        s:"Krampus",  g:"g-krampus"}
+  ];
+  const BEST = 17;
+  const $ = id => document.getElementById(id);
+  const board=$("board"), raft=$("raft"), goBtn=$("go"), resetBtn=$("reset");
+
+  // Zustand: pos[i] = "L" | "R" | "S0" | "S1"
+  let pos, side, moves, busy, won;
+
+  // Slots und Figuren anlegen
+  const slots = {L:[], R:[]};
+  for (const b of ["L","R"]) {
+    const host = $("slots"+b);
+    for (let i=0;i<8;i++){ const d=document.createElement("div"); d.className="slot"; host.appendChild(d); slots[b].push(d); }
+  }
+  const seats = [$("seat0"), $("seat1")];
+  const chips = FIG.map((f,i) => {
+    const c = document.createElement("button");
+    c.className = "chip " + f.g;
+    c.type = "button";
+    c.innerHTML = `<span class="e">${f.e}</span><span class="n"><span class="long">${f.n}</span><span class="short">${f.s}</span></span>`;
+    c.setAttribute("aria-label", f.n);
+    c.addEventListener("click", () => clickFig(i));
+    return c;
+  });
+
+  function status(t){ $("msg").textContent = t; $("count").textContent = "Überfahrten: " + moves; }
+
+  function render(){
+    chips.forEach((c,i) => {
+      const p = pos[i];
+      const target = p==="S0" ? seats[0] : p==="S1" ? seats[1] : slots[p][i];
+      if (c.parentElement !== target) target.appendChild(c);
+    });
+    raft.classList.toggle("right", side==="R");
+    $("count").textContent = "Überfahrten: " + moves;
+  }
+
+  function onRaft(){ return pos.map((p,i)=>p[0]==="S"?i:-1).filter(i=>i>=0); }
+
+  function clickFig(i){
+    if (busy || won) return;
+    const p = pos[i], f = FIG[i];
+    if (p[0]==="S"){ pos[i]=side; render(); status(`${f.e} ${f.n} steigt aus.`); return; }
+    if (p!==side){ status("Das Floß liegt gerade am anderen Ufer!"); return; }
+    if (!pos.includes("S0")) pos[i]="S0";
+    else if (!pos.includes("S1")) pos[i]="S1";
+    else { status("Das Floß ist voll – es haben nur 2 Personen Platz."); shake(); return; }
+    render(); status(`${f.e} ${f.n} steigt aufs Floß.`);
+  }
+
+  const ORT = {L:"im Wichteldorf", R:"bei der Weihnachtsfeier"};
+  function regel(set, ort){
+    const h = i => set.has(i);
+    if (h(0) && (h(4)||h(5)) && !h(1)) return `Der Weihnachtsmann wäre ${ort} ohne die Weihnachtsfrau bei den Engerln – er würde ihnen sofort alle Geschenk-Geheimnisse verraten!`;
+    if (h(1) && (h(2)||h(3)) && !h(0)) return `Die Weihnachtsfrau wäre ${ort} ohne den Weihnachtsmann bei den Wichteln – sie würde ihnen alle Weihnachtskekse schenken!`;
+    if (h(7) && !h(6)) for (let j=0;j<6;j++) if (h(j)) return `Der Krampus wäre ${ort} ohne den Nikolaus bei ${FIG[j].n} – und würde einen fürchterlichen Schreck einjagen!`;
+    return "";
+  }
+  const groupOf = (bank, withRaft) => new Set(pos.map((p,i)=> (p===bank || (withRaft && p[0]==="S")) ? i : -1).filter(i=>i>=0));
+
+  function shake(){ raft.classList.remove("shake"); void raft.offsetWidth; raft.classList.add("shake"); }
+
+  function cross(){
+    if (busy || won) return;
+    const r = onRaft();
+    if (!r.length){ status("Das Floß ist leer – setze zuerst jemanden darauf!"); shake(); return; }
+    if (!r.some(i=>FIG[i].drv)){ status("Niemand kann steuern! Nur Weihnachtsmann, Weihnachtsfrau oder Nikolaus können das Floß lenken."); shake(); return; }
+    const other = side==="L" ? "R" : "L";
+    const msg = regel(groupOf(side,false), ORT[side])
+             || regel(new Set(r), "auf dem Floß")
+             || regel(groupOf(other,true), ORT[other]);
+    if (msg){
+      status("Das geht nicht! Ändere die Besetzung des Floßes.");
+      shake();
+      $("dlgText").textContent = msg;
+      $("dlg").showModal ? $("dlg").showModal() : alert("Das geht nicht!\n\n"+msg);
+      return;
+    }
+    busy = true; goBtn.disabled = true;
+    raft.classList.add("sailing");
+    side = other;
+    raft.classList.toggle("right", side==="R");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(() => {
+      raft.classList.remove("sailing");
+      moves++; busy=false; goBtn.disabled=false;
+      render();
+      if (pos.every(p => p==="R" || (p[0]==="S" && side==="R"))) celebrate();
+      else status("Überfahrt geschafft! Weiter geht's.");
+    }, reduced ? 50 : 1000);
+  }
+
+  function newGame(){
+    pos = Array(8).fill("L"); side="L"; moves=0; busy=false; won=false;
+    stopFx();
+    board.classList.remove("won");
+    $("night").style.opacity = 0;
+    $("banner").classList.remove("show");
+    chips.forEach(c=>c.classList.remove("dance"));
+    goBtn.disabled=false;
+    render();
+    status("Bringe alle 8 ans andere Ufer! Tippe eine Figur an, um sie aufs Floß zu setzen.");
+  }
+
+  goBtn.addEventListener("click", cross);
+  resetBtn.addEventListener("click", () => { if (moves===0 && !won) return newGame(); if (won || confirm("Wirklich ein neues Spiel beginnen?")) newGame(); });
+  $("again").addEventListener("click", newGame);
+  $("dlgOk").addEventListener("click", () => $("dlg").close());
+
+  // ---------- Fluss-Dekoration ----------
+  const river = $("river");
+  [[12,22,0],[58,16,-3],[30,18,-6],[72,20,-1.5],[44,14,-4.5]].forEach(([x,w,d]) => {
+    const f=document.createElement("div"); f.className="floe";
+    f.style.left=x+"%"; f.style.width=w+"%"; f.style.height=(w*0.45)+"px"; f.style.minHeight="9px";
+    f.style.top="0"; f.style.animationDuration=(14+Math.random()*6)+"s"; f.style.animationDelay=d*2+"s";
+    river.insertBefore(f, raft);
+  });
+  [[18,30],[80,60],[48,85],[25,70],[70,22]].forEach(([x,y],k) => {
+    const s=document.createElement("div"); s.className="flake"; s.textContent="❄";
+    s.style.left=x+"%"; s.style.top=y+"%"; s.style.animationDelay=(-k*1.3)+"s";
+    river.insertBefore(s, raft);
+  });
+
+  // ---------- leichter Schneefall im Hintergrund ----------
+  const bg=$("bgsnow"), bctx=bg.getContext("2d");
+  let flakes=[];
+  function sizeBg(){ const d=devicePixelRatio||1; bg.width=innerWidth*d; bg.height=innerHeight*d; bctx.setTransform(d,0,0,d,0,0);
+    flakes=Array.from({length:Math.round(innerWidth/22)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.4,v:.3+Math.random()*.8,p:Math.random()*6})); }
+  sizeBg(); addEventListener("resize", sizeBg);
+  (function bgLoop(t){
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches){
+      bctx.clearRect(0,0,innerWidth,innerHeight); bctx.fillStyle="rgba(255,255,255,.75)";
+      for (const f of flakes){ f.y+=f.v; f.x+=Math.sin(t/1500+f.p)*.3; if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth;}
+        bctx.beginPath(); bctx.arc(f.x,f.y,f.r,0,7); bctx.fill(); }
+    }
+    requestAnimationFrame(bgLoop);
+  })(0);
+
+  // ---------- Sieges-Animation ----------
+  const fx=$("fx"), ctx=fx.getContext("2d");
+  let fxRun=false, parts=[], symbols=[], fxStart=0, nextBurst=0;
+  const COLORS=["#ffd700","#e8283a","#3cc864","#ffffff","#ff78c8","#7fd3ff"];
+  function sizeFx(){ const r=board.getBoundingClientRect(), d=devicePixelRatio||1; fx.width=r.width*d; fx.height=r.height*d; ctx.setTransform(d,0,0,d,0,0); }
+  function burst(W,H){
+    const x=W*(.15+Math.random()*.7), y=H*(.1+Math.random()*.35), col=COLORS[Math.floor(Math.random()*COLORS.length)], n=36;
+    for(let k=0;k<n;k++){ const a=k/n*Math.PI*2, sp=2+Math.random()*3.2;
+      parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,c:Math.random()<.25?"#fff":col}); }
+  }
+  function celebrate(){
+    won=true; goBtn.disabled=true;
+    status("🎉 Geschafft! Alle feiern gemeinsam Weihnachten!");
+    board.classList.add("won");
+    $("night").style.opacity=.55;
+    chips.forEach((c,i)=>{ c.classList.add("dance"); c.style.animationDelay=(i*.09)+"s"; });
+    $("bannerText").textContent = `Alle sind bei der Feier – in ${moves} Überfahrten.`;
+    $("bannerBest").textContent = moves<=BEST ? "⭐ Bestmögliche Lösung! ⭐" : `Tipp: Es geht auch mit nur ${BEST} Überfahrten!`;
+    setTimeout(()=>$("banner").classList.add("show"), 350);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    sizeFx(); const r=board.getBoundingClientRect();
+    symbols=Array.from({length:34},(_,k)=>({x:Math.random()*r.width,y:-Math.random()*r.height,v:1.2+Math.random()*2.2,
+      rot:Math.random()*6,vr:(Math.random()-.5)*.08,s:14+Math.random()*14,t:["❄","⭐","❄","✨","🎁","🌟","❄","🎄"][k%8],p:Math.random()*6}));
+    parts=[]; fxRun=true; fxStart=performance.now(); nextBurst=fxStart+300;
+    requestAnimationFrame(fxLoop);
+  }
+  function fxLoop(now){
+    if(!fxRun) return;
+    const r=board.getBoundingClientRect(), W=r.width, H=r.height, el=now-fxStart;
+    ctx.clearRect(0,0,W,H);
+    if (now>nextBurst && el<6500){ burst(W,H); nextBurst=now+450+Math.random()*450; }
+    for(const p of parts){ p.x+=p.vx; p.y+=p.vy; p.vy+=.05; p.vx*=.985; p.life-=.012;
+      if(p.life>0){ ctx.globalAlpha=Math.max(p.life,0); ctx.fillStyle=p.c; ctx.beginPath(); ctx.arc(p.x,p.y,2.4,0,7); ctx.fill(); } }
+    parts=parts.filter(p=>p.life>0);
+    ctx.globalAlpha=el>7000?Math.max(0,1-(el-7000)/1500):1;
+    ctx.textAlign="center"; ctx.textBaseline="middle";
+    for(const s of symbols){ s.y+=s.v; s.x+=Math.sin(el/600+s.p)*.6; s.rot+=s.vr;
+      if(s.y>H+20 && el<6500){ s.y=-20; s.x=Math.random()*W; }
+      ctx.save(); ctx.translate(s.x,s.y); ctx.rotate(s.rot); ctx.font=`${s.s}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`; ctx.fillStyle="#fff"; ctx.fillText(s.t,0,0); ctx.restore(); }
+    ctx.globalAlpha=1;
+    if (el>8500 && !parts.length){ stopFx(); $("night").style.opacity=.3; chips.forEach(c=>c.classList.remove("dance")); return; }
+    requestAnimationFrame(fxLoop);
+  }
+  function stopFx(){ fxRun=false; parts=[]; ctx.clearRect(0,0,fx.width,fx.height); }
+
+  newGame();
+})();
+</script>
+</body>
+</html>
