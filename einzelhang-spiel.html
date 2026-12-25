@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Einzelhang – Stop oder Go?</title>
+<style>
+:root{color-scheme:light;--ink:#14293a;--mute:#51677a;--paper:#eaf0f3;--card:#fff;--line:#c6d3dc;--deep:#17405c;--stop:#b3261e;--go:#1c6b45;--warn:#8a5a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:2rem;line-height:1.1;margin:.4em 0;letter-spacing:-.02em}
+h2{font-size:1.35rem;line-height:1.2;margin:0 0 4px}
+h3{font-size:1rem;margin:0 0 8px}
+p{margin:0 0 12px}
+:focus{outline:none}
+[tabindex="-1"]:focus-visible{outline:none!important}
+:focus-visible{outline:3px solid #e07a1f;outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 14px}
+.mute{color:var(--mute);font-size:.92rem}
+.top{display:flex;justify-content:space-between;font-weight:600;font-size:.92rem;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.bar{height:6px;background:#cfdbe3;border-radius:3px;margin-bottom:16px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--deep)}
+.scene{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);margin:12px 0 14px}
+.levels{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.lvl{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.94rem}
+.lvl b{display:grid;place-items:center;width:38px;height:38px;border-radius:6px;border:1px solid #0005;font-size:1.25rem;color:#111}
+.l1{background:#ccff66}.l2{background:#ffff00}.l3{background:#ff9900}.l4{background:#ff5a4d}.l5{background:#111;color:#ff6a5e!important;border:3px solid #e00000!important}
+.llb{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:start}
+.llb p{font-size:.95rem}
+dl{display:grid;grid-template-columns:auto auto;gap:5px 14px;margin:0;font-variant-numeric:tabular-nums}
+dt{color:var(--mute)}dd{margin:0;font-weight:600;text-align:right}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}
+legend{font-weight:700;padding:0;margin-bottom:8px}
+.opts{display:grid;gap:8px}
+.two{grid-template-columns:1fr 1fr}
+.opts label{position:relative;display:flex;align-items:center;min-height:46px;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;cursor:pointer;font-size:.95rem;line-height:1.3}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts label:has(:checked){border-color:var(--deep);background:#dfebf3;font-weight:650;box-shadow:inset 0 0 0 1px var(--deep)}
+.opts label:has(:focus-visible){outline:3px solid #e07a1f;outline-offset:2px}
+button{font:inherit;font-weight:700;width:100%;min-height:52px;border:0;border-radius:8px;background:var(--deep);color:#fff;cursor:pointer;padding:10px}
+button:disabled{background:#d3dde4;color:#51677a;cursor:not-allowed}
+.verdict{color:#fff;border:0}
+.verdict h2{font-size:1.5rem}.verdict p{margin:0}
+.ok{background:var(--go)}.bad{background:var(--stop)}.mid{background:var(--warn)}
+.res{padding:12px 0;border-top:1px solid var(--line)}.res:first-of-type{border-top:0;padding-top:0}
+.res p{margin:4px 0 0}
+.res strong{display:block}
+.g{color:var(--go)}.r{color:var(--stop)}.w{color:var(--warn)}
+summary{font-weight:700;cursor:pointer;min-height:28px}
+details table{margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+td,th{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.score{font-size:3rem;font-weight:800;line-height:1;margin:8px 0;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+"use strict";
+const DIR=["N","NO","O","SO","S","SW","W","NW"];
+const NAME={1:"gering",2:"mäßig",3:"erheblich",4:"groß",5:"sehr groß"};
+const PROB=["Neuschnee","Triebschnee","Altschnee","Nassschnee","Gleitschnee"];
+const NONE="Keines betrifft diesen Hang";
+const DEC={stop:"STOP – umkehren oder umgehen",normal:"GO – ohne besondere Abstände",a10:"GO – mind. 10 m Abstand",a30:"GO – mind. 30 m Abstand",single:"GO – einzeln"};
+
+/* lv: Stufe am Hang | bands: Anzeige | rose: Expositionen | track/slope/area: Grad in Spur / Hang / Geländekammer */
+const S=[
+{t:"Die Windgangeln am Joch",time:"10:15 Uhr, sonnig, Wind lässt nach",lv:3,bands:[[3,"über 2.000 m"],[2,"darunter"]],rose:["N","NO","O"],
+ text:"Triebschnee: Frische Ansammlungen über 2.000 m, vor allem kammnah in Nord- bis Osthängen. Schon ein einzelner Wintersportler kann sie auslösen.",
+ h:2250,a:"NO",up:1,track:33,slope:38,area:38,obs:["Am Grat hängt eine frische Wechte.","Windgangeln auf dem Zustieg.","Beim Spuren entsteht ein Riss vor den Skiern."],p:"Triebschnee",
+ why:"Höhe, Exposition und Rissbildung passen exakt zum Lagebericht."},
+{t:"Der abgeblasene Rücken",time:"9:40 Uhr, klar, windig",lv:3,bands:[[3,"über 2.100 m"],[2,"darunter"]],rose:["N","NO","O","SO"],
+ text:"Triebschnee: Störanfällige Ansammlungen über 2.100 m in Nord- bis Südosthängen, besonders in Rinnen und Mulden.",
+ h:2200,a:"W",up:1,track:24,slope:27,area:27,obs:["Der breite Rücken ist abgeblasen, stellenweise schauen Steine heraus.","Oberhalb und seitlich gibt es keine steileren Hänge.","Keine Alarmzeichen."],p:null,
+ why:"Der flache Rücken liegt außerhalb der genannten Expositionen, und es gibt kein Steilgelände darüber."},
+{t:"Die flache Spur im steilen Hang",time:"11:00 Uhr, bewölkt, windstill",lv:3,bands:[[3,"über 2.200 m"],[2,"darunter"]],rose:["NW","N","NO"],
+ text:"Altschnee: Schwachschichten in der Altschneedecke über 2.200 m an Schattenhängen. Die Gefahrenstellen sind selbst für Geübte kaum zu erkennen.",
+ h:2380,a:"N",up:1,track:31,slope:37,area:37,obs:["Eine geschickt angelegte Spur führt durch den Hang.","Zwei Personen sind vor euch problemlos hinaufgegangen.","Keine sichtbaren Alarmzeichen."],p:"Altschnee",
+ why:"Altschnee verrät sich oft durch nichts. Fehlende Alarmzeichen und fremde Spuren sind keine Entwarnung, der Lagebericht zählt."},
+{t:"Die Linse unter dem Kamm",time:"10:50 Uhr, sonnig",lv:2,bands:[[2,"über 2.400 m"],[1,"darunter"]],rose:["NO","O","SO"],
+ text:"Triebschnee: Kleine, aber störanfällige Ansammlungen über 2.400 m im kammnahen Steilgelände. Sie sind bei guter Sicht zu erkennen und sollen umgangen werden.",
+ h:2550,a:"O",up:1,track:36,slope:38,area:38,obs:["Auf den letzten 40 Metern liegt frischer, matter Schnee.","Er klingt dumpf und fühlt sich gebunden an.","Der Gipfel ist nur noch 15 Minuten entfernt."],p:"Triebschnee",
+ why:"Check 1 wäre in Ordnung, doch der Triebschnee liegt genau auf eurer Route. Check 2 stoppt."},
+{t:"Zu lange am Gipfel",time:"13:30 Uhr, warm und diesig",lv:2,bands:[[2,"am Nachmittag"],[1,"am Vormittag"]],rose:["O","SO","S","SW","W"],
+ text:"Nassschnee: Nach bewölkter Nacht steigt die Gefahr mit der Erwärmung an. Unter 2.600 m sind an besonnten Steilhängen nasse Lawinen möglich.",
+ h:2100,a:"SO",up:0,track:33,slope:36,area:36,obs:["In der Nacht hat es kaum abgestrahlt und nicht gefroren.","Ihr brecht bis zum Knie ein.","Schneerollen kommen aus dem Hang."],p:"Nassschnee",
+ why:"Kein tragfähiger Deckel, tiefes Einsinken, tageszeitlicher Anstieg: Ihr seid zu spät dran."},
+{t:"Firn zur richtigen Zeit",time:"9:30 Uhr, wolkenlos",lv:1,bands:[[1,"am Vormittag"],[2,"am Nachmittag"]],rose:["SO","S","SW"],
+ text:"Nassschnee: Nach klarer Nacht am Vormittag günstig. Erst ab Mittag steigt die Gefahr nasser Lawinen an besonnten Hängen unter 2.700 m.",
+ h:2400,a:"S",up:0,track:36,slope:37,area:37,obs:["Der Harschdeckel trägt, nur die obersten Zentimeter sind weich.","Die Nacht war klar und kalt.","In 20 Minuten seid ihr unten auf flachem Boden."],p:null,
+ why:"Das Nassschneeproblem wird erst am Nachmittag aktiv. Jetzt trägt der Deckel."},
+{t:"Unterhalb der Gefahrenzone",time:"9:15 Uhr, leicht bewölkt",lv:2,bands:[[2,"alle Höhenlagen"]],rose:["N","NO","O"],
+ text:"Triebschnee: Einzelne Gefahrenstellen über 2.400 m in Nord- bis Osthängen. Die Altschneedecke ist gut verfestigt.",
+ h:2050,a:"NW",up:1,track:32,slope:34,area:34,obs:["Der Schnee ist locker und gleichmäßig, ohne Windzeichen.","Der Hang endet oben an einem flachen Boden.","Keine Risse, keine Setzungsgeräusche."],p:null,
+ why:"Der Hang liegt tiefer als das Triebschneeproblem und in anderer Exposition. Vor Ort gibt es keine Hinweise darauf."},
+{t:"Pulverhang zum Almboden",time:"12:00 Uhr, sonnig und kalt",lv:2,bands:[[2,"alle Höhenlagen"]],rose:["N","NO","O"],
+ text:"Altschnee: Vereinzelte Schwachschichten über 2.300 m an sehr steilen Nord- bis Osthängen. Sonst ist die Schneedecke gut verfestigt.",
+ h:2000,a:"W",up:0,track:31,slope:33,area:33,obs:["Gesetzter Pulver ohne Windeinfluss.","Über dem Hang liegt ein flacher Rücken.","Der Auslauf ist flach und frei."],p:null,
+ why:"Höhe und Exposition liegen klar außerhalb des Altschneeproblems, der Auslauf ist günstig."},
+{t:"Der flache Talboden",time:"10:30 Uhr, Schneefall, schlechte Sicht",lv:4,bands:[[4,"über 1.800 m"],[3,"darunter"]],rose:DIR,
+ text:"Neuschnee: 60 cm Neuschnee in 24 Stunden mit Wind. Spontane, auch große Lawinen sind aus allen Expositionen möglich und können flaches Gelände erreichen.",
+ h:1900,a:"O",up:1,track:22,slope:27,area:39,obs:["Eure Spur ist angenehm flach.","Über euch stehen steile Flanken im Nebel.","Aus dem Nebenkar hört ihr dumpfes Grollen."],p:"Neuschnee",
+ why:"Lawinen können spontan aus den Flanken über euch abgehen und eure flache Spur erreichen."},
+{t:"Das Fischmaul über der Spur",time:"11:20 Uhr, mild",lv:2,bands:[[2,"unter 2.200 m"],[1,"darüber"]],rose:["SO","S","SW"],
+ text:"Gleitschnee: An steilen Wiesenhängen unter 2.200 m sind jederzeit spontane Gleitschneelawinen möglich. Bereiche unter Gleitschneerissen meiden.",
+ h:1700,a:"S",up:1,track:28,slope:34,area:34,obs:["Steiler, glatter Wiesenhang.","30 Meter über der Spur klafft ein offener Riss bis zum Boden.","Es ist kein Neuschnee gefallen."],p:"Gleitschnee",
+ why:"Unter offenen Gleitschneerissen hält man sich nicht auf: Der Abgang ist zeitlich nicht vorhersehbar."},
+{t:"Nur kurz zur Hütte?",time:"8:30 Uhr, Sturm und Schneefall",lv:5,bands:[[5,"über 1.600 m"],[4,"darunter"]],rose:DIR,
+ text:"Neuschnee: 120 cm Neuschnee in 48 Stunden. Zahlreiche sehr große, spontane Lawinen sind zu erwarten, auch bis in Tallagen.",
+ h:1750,a:"SW",up:1,track:20,slope:25,area:40,obs:["Die Hütte ist nur 45 Minuten entfernt.","Der Weg quert die Auslaufzone einer steilen Flanke.","Eine Freundin sagt: „Den Weg gehen wir doch immer.“"],p:"Neuschnee",
+ why:"Extreme Neuschneemengen und eine Auslaufzone auf dem Weg. Vertrautheit mit der Route schützt nicht."},
+{t:"Die Traumrinne",time:"11:45 Uhr, sonnig und kalt",lv:2,bands:[[2,"alle Höhenlagen"]],rose:DIR,
+ text:"Gefahrenstellen im extremen Steilgelände aller Expositionen. Triebschnee: Nur vereinzelt in Kammlagen über 2.900 m.",
+ h:2600,a:"N",up:0,track:41,slope:42,area:42,obs:["Unberührter, gesetzter Pulver, keine Windzeichen.","Keine Risse, keine Setzungsgeräusche.","Alle in der Gruppe wollen hinein."],p:null,
+ why:"Der Triebschnee liegt deutlich höher, und vor Ort deutet nichts auf ein Problem. Entscheidend ist hier Check 1."},
+{t:"Zwei Stufen, ein Berg",time:"9:50 Uhr, bewölkt",lv:2,bands:[[3,"über 2.200 m"],[2,"darunter"]],rose:["N","NO","O"],
+ text:"Triebschnee: Störanfällige Ansammlungen über 2.200 m in Nord- bis Osthängen. Unterhalb ist die Schneedecke meist gut verfestigt.",
+ h:1900,a:"N",up:1,track:35,slope:36,area:36,obs:["Lockerer Schnee, windgeschützte Lage.","Der Hang endet auf 1.980 m an einem weiten, flachen Boden.","Keine Alarmzeichen."],p:null,
+ why:"Der ganze Hang liegt unter 2.200 m, also außerhalb des Triebschneeproblems. Weiter oben müsst ihr neu entscheiden."},
+{t:"Wumm!",time:"10:05 Uhr, sonnig, kalt",lv:2,bands:[[2,"über 2.200 m"],[1,"darunter"]],rose:["W","NW","N","NO"],
+ text:"Altschnee: Kantige Schichten bodennah über 2.200 m an West- bis Nordosthängen. Auslösungen sind an einzelnen Stellen möglich.",
+ h:2400,a:"NW",up:1,track:34,slope:36,area:36,obs:["Am Hangfuß hört und spürt ihr ein deutliches „Wumm“.","Rundherum sind keine frischen Lawinen zu sehen.","Das Wetter ist perfekt."],p:"Altschnee",
+ why:"Ein Setzungsgeräusch ist ein klares Alarmzeichen: Die Schwachschicht ist hier eben gebrochen."}
+];
+
+const check1=s=>s.lv===1?true:s.lv===2?s.track<40:s.lv===3?s.slope<35:s.lv===4?s.area<30:false;
+function why1(s){
+ if(s.lv===1)return"Bei Stufe 1 gibt es kein generelles Limit.";
+ if(s.lv===5)return"Bei Stufe 5 gilt: Verzicht.";
+ const [n,v,l]={2:["der Bereich der Spur",s.track,40],3:["der gesamte Hang",s.slope,35],4:["die gesamte Geländekammer",s.area,30]}[s.lv];
+ return`Bei Stufe ${s.lv} zählt ${n}: steilste Stelle ${v}°, erlaubt sind unter ${l}°.`;
+}
+const solve=s=>!check1(s)||s.p?"stop":s.slope>=35?"single":!s.up?"a30":s.slope>=30?"a10":"normal";
+function whyD(s,d){
+ if(d==="stop"){const c=!check1(s);return c&&s.p?"Beide Checks sagen Stop.":c?"Check 1 sagt Stop. Das genügt.":"Check 1 ist erfüllt, aber Check 2 sagt Stop. Das genügt."}
+ return{single:"Beide Checks sind positiv. Ab 35° geht oder fährt immer nur eine Person.",a30:"Beide Checks sind positiv. In der Abfahrt gelten mindestens 30 m Abstand.",a10:"Beide Checks sind positiv. Im Aufstieg gelten ab 30° mindestens 10 m Abstand.",normal:"Beide Checks sind positiv, und der Hang ist im Aufstieg flacher als 30°."}[d];
+}
+
+const app=document.getElementById("app");
+let deck=[],i=0,log=[];
+const shuffle=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+const m=n=>n.toLocaleString("de-DE",{useGrouping:"always"})+" m";
+const pts=()=>log.reduce((x,l)=>x+l.pts,0);
+function show(h){app.innerHTML=h;scrollTo(0,0);const t=app.querySelector("[tabindex='-1']");if(t)t.focus({preventScroll:true})}
+
+const rules=`<details class="card"><summary>Regelkarte Stop or Go</summary>
+<table><tr><th>Stufe</th><th>Limit</th><th>Was zählt</th></tr>
+<tr><td>1</td><td>keines</td><td>einzelne Gefahrenstellen</td></tr><tr><td>2</td><td>unter 40°</td><td>Bereich der Spur</td></tr><tr><td>3</td><td>unter 35°</td><td>gesamter Hang</td></tr><tr><td>4</td><td>unter 30°</td><td>gesamte Geländekammer</td></tr><tr><td>5</td><td>Verzicht</td><td>–</td></tr></table>
+<p style="margin-top:12px"><strong>Check 2:</strong> Betrifft ein Lawinenproblem diesen Hang? Dann Stop.</p>
+<p style="margin:0"><strong>Bei Go</strong> (steilste Stelle im Hang): Aufstieg ab 30° mind. 10 m Abstand, Abfahrt mind. 30 m Abstand, ab 35° immer einzeln.</p></details>`;
+
+function rose(r){
+ let o="";DIR.forEach((d,k)=>{const a=(k*45-22.5-90)*Math.PI/180,b=a+Math.PI/4,q=(t)=>`${(52+36*Math.cos(t)).toFixed(1)},${(52+36*Math.sin(t)).toFixed(1)}`;
+ o+=`<path d="M52,52L${q(a)}A36,36 0 0 1 ${q(b)}Z" fill="${r.includes(d)?"#17405c":"#fff"}" stroke="#7d93a3"/>`});
+ return`<svg viewBox="0 0 104 104" role="img" aria-label="Gefährdete Expositionen: ${r.join(", ")}">${o}<g font-size="12" font-weight="700" text-anchor="middle" fill="#14293a"><text x="52" y="12">N</text><text x="97" y="56">O</text><text x="52" y="101">S</text><text x="7" y="56">W</text></g></svg>`;
+}
+function scene(s,danger){
+ // Seitenprofil im echten Winkel; darüberliegendes Gelände steiler, falls vorhanden
+ const rad=x=>x*Math.PI/180,x0=110,y0=205,w=s.area>s.slope?170:215,x1=x0+w,y1=y0-w*Math.tan(rad(s.slope));
+ let line=`${x0},${y0} ${x1},${y1.toFixed(1)}`,tx=x1,ty=y1;
+ if(s.area>s.slope){tx=x1+85;ty=y1-85*Math.tan(rad(s.area));line+=` ${tx},${ty.toFixed(1)}`}
+ const f=s.up?.28:.72,sx=x0+w*f,sy=y0-(y0-y1)*f;
+ const man=(x,y,c)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${-s.slope})"><path d="M-9 0H10" stroke="#14293a" stroke-width="2"/></g><g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path d="M0-1V-12" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cy="-18" r="3.6" fill="#14293a"/></g>`;
+ const grey=/Schneefall|Sturm|bewölkt|diesig/.test(s.time)&&!/leicht/.test(s.time);
+ return`<svg class="scene" viewBox="0 0 440 240" role="img" aria-label="Hangprofil, steilste Stelle im Hang ${s.slope} Grad${s.area>s.slope?`, darüber Gelände mit ${s.area} Grad`:""}">
+ <rect width="440" height="240" fill="${grey?"#b9c7d0":"#a9d0e6"}"/>${grey?"":`<circle cx="60" cy="48" r="17" fill="#ffe08a"/>`}
+ <path d="M0 175L70 120 120 150 200 85 280 140 350 90 440 150V240H0Z" fill="${grey?"#a3b4bf":"#8db7cf"}"/>
+ <polygon points="0,212 ${line} ${tx+40},${(ty+4).toFixed(1)} 440,${(ty+30).toFixed(1)} 440,240 0,240" fill="#fff"/>
+ <polyline points="0,212 ${line}" fill="none" stroke="#7795a8" stroke-width="2"/>
+ ${danger?`<polyline points="${line}" fill="none" stroke="#b3261e" stroke-width="6" stroke-linecap="round"/>`:""}
+ <path d="M${x0+46} ${y0}A46 46 0 0 0 ${(x0+46*Math.cos(rad(s.slope))).toFixed(1)} ${(y0-46*Math.sin(rad(s.slope))).toFixed(1)}M${x0} ${y0}h64" fill="none" stroke="#14293a" stroke-width="1.5"/>
+ <text x="${x0+58}" y="${y0-9}" font-size="15" font-weight="700" fill="#14293a">${s.slope}°</text>
+ ${s.area>s.slope?`<text x="${tx-24}" y="${(ty+62).toFixed(1)}" font-size="15" font-weight="700" fill="#14293a">${s.area}°</text>`:""}
+ ${man(sx,sy,"#d9591c")}${man(sx-22,sy+22*Math.tan(rad(s.slope)),"#1f6fa0")}
+ </svg>`;
+}
+
+function start(){
+ show(`<h1 tabindex="-1">Einzelhang:<br>Stop oder Go?</h1>
+ <p>Du stehst vor dem Hang, die Gruppe schaut dich an. Lies den Lagebericht, prüfe das Gelände und entscheide.</p>
+ ${scene(S[0])}
+ <div class="card"><h3>So läuft es ab</h3><ul><li>8 Hänge aus ${S.length} Szenarien, jedes Mal neu gemischt</li><li>Pro Hang: Check 1, Check 2, Entscheidung</li><li>Bis zu 4 Punkte pro Hang, danach die Auflösung</li><li>Ein falsches Go zählt als kritischer Fehler</li></ul></div>
+ ${rules}<button id="b">Los geht’s</button>
+ <p class="mute" style="margin-top:16px">Vereinfachtes Lernspiel nach dem Konzept des Österreichischen Alpenvereins, kein offizielles Produkt. Alle Lageberichte sind erfunden, Go-Faktoren sind weggelassen. Es ersetzt weder Lawinenkurs noch aktuellen Lagebericht.</p>`);
+ b.onclick=()=>{const n=3+(Math.random()*2|0),g=shuffle(S.filter(s=>solve(s)!=="stop")),x=shuffle(S.filter(s=>solve(s)==="stop"));
+  deck=shuffle([...g.slice(0,n),...x.slice(0,8-n)]);i=0;log=[];play()};
+}
+const head=(done)=>`<div class="top"><span>Hang ${i+1} von ${deck.length}</span><span>${pts()} Punkte</span></div><div class="bar"><i style="width:${(i+done)/deck.length*100}%"></i></div>`;
+const radios=(n,o,c="")=>`<div class="opts ${c}">${o.map(([v,t])=>`<label><input type="radio" name="${n}" value="${v}"><span>${t}</span></label>`).join("")}</div>`;
+function play(){
+ const s=deck[i];
+ show(`${head(0)}<h2 tabindex="-1">${s.t}</h2><p class="mute" style="margin:0">${s.time}</p>${scene(s)}
+ <section class="card"><h3>Lawinenlagebericht</h3><div class="levels">${s.bands.map(([l,t])=>`<div class="lvl"><b class="l${l}">${l}</b><span>${NAME[l]}<br><span class="mute">${t}</span></span></div>`).join("")}</div>
+ <div class="llb">${rose(s.rose)}<p style="margin:0">${s.text}</p></div></section>
+ <section class="card"><h3>Dein Einzelhang</h3><dl><dt>Vorhaben</dt><dd>${s.up?"Aufstieg":"Abfahrt"}</dd><dt>Seehöhe</dt><dd>${m(s.h)}</dd><dt>Exposition</dt><dd>${s.a}</dd><dt>Steilste Stelle, Spurbereich</dt><dd>${s.track}°</dd><dt>Steilste Stelle, ganzer Hang</dt><dd>${s.slope}°</dd><dt>Steilste Stelle, Geländekammer</dt><dd>${s.area}°</dd></dl></section>
+ <section class="card"><h3>Das siehst du vor Ort</h3><ul>${s.obs.map(o=>`<li>${o}</li>`).join("")}</ul></section>
+ ${rules}
+ <form class="card" id="f"><fieldset><legend>Check 1: Ist das Neigungslimit eingehalten?</legend>${radios("c1",[["j","Ja"],["n","Nein"]],"two")}</fieldset>
+ <fieldset><legend>Check 2: Welches Lawinenproblem betrifft diesen Hang?</legend>${radios("c2",[...PROB.map(p=>[p,p]),["-",NONE]],"two")}</fieldset>
+ <fieldset><legend>Deine Entscheidung</legend>${radios("d",Object.entries(DEC))}</fieldset>
+ <button id="b" disabled>Entscheidung treffen</button></form>`);
+ f.onchange=()=>{const d=new FormData(f);b.disabled=!(d.get("c1")&&d.get("c2")&&d.get("d"))};
+ f.onsubmit=e=>{e.preventDefault();const d=new FormData(f);if(!b.disabled)result(s,d.get("c1"),d.get("c2"),d.get("d"))};
+}
+function result(s,c1,c2,d){
+ const r1=check1(s)?"j":"n",r2=s.p||"-",rd=solve(s),k1=c1===r1,k2=c2===r2;
+ const crit=rd==="stop"&&d!=="stop",careful=rd!=="stop"&&d==="stop",dp=d===rd?2:crit?0:1,p=dp+k1+k2;
+ const cl=d===rd?"ok":crit?"bad":"mid";
+ const head1=d===rd?(rd==="stop"?"Richtig: STOP":"Richtig: GO"):crit?"Kritischer Fehler":careful?"Vorsichtig entschieden":"GO stimmt, die Maßnahme nicht";
+ const sub=crit?"Dieses Go hätte die Gruppe einem hohen Lawinenrisiko ausgesetzt.":careful?"Nach den Regeln wäre ein Go möglich gewesen. Verzichten ist trotzdem immer erlaubt.":d===rd?(k1&&k2?"Auch deine Begründung stimmt.":"Bei der Begründung lohnt sich ein zweiter Blick."):"Zu geringe Vorsicht oder unnötiger Aufwand: Schau dir die Standardmaßnahme an.";
+ log.push({t:s.t,pts:p,cl,crit,k1,k2});
+ const row=(n,k,you,right,why)=>`<div class="res"><strong class="${k?"g":"r"}">${k?"✓":"✗"} ${n}: ${right}</strong>${k?"":`<span class="mute">Deine Antwort: ${you}</span>`}<p>${why}</p></div>`;
+ const c1t=v=>v==="j"?"Limit eingehalten":"Limit nicht eingehalten",c2t=v=>v==="-"?NONE:v;
+ show(`${head(1)}<section class="card verdict ${cl}"><h2 tabindex="-1">${head1}</h2><p>${sub}</p><p style="margin-top:8px"><strong>+${p} von 4 Punkten</strong></p></section>
+ ${scene(s,rd==="stop")}<section class="card">${row("Check 1",k1,c1t(c1),c1t(r1),why1(s))}${row("Check 2",k2,c2t(c2),c2t(r2),s.why)}${row("Entscheidung",d===rd,DEC[d],DEC[rd],whyD(s,rd))}</section>
+ <button id="b">${i+1<deck.length?"Nächster Hang":"Zur Auswertung"}</button>`);
+ b.onclick=()=>{i++;i<deck.length?play():end()};
+}
+function end(){
+ const p=pts(),max=deck.length*4,c=log.filter(l=>l.crit).length,e1=log.filter(l=>!l.k1).length,e2=log.filter(l=>!l.k2).length;
+ const t=c?`${c} ${c===1?"kritischer Fehler":"kritische Fehler"}`:p>=max*.85?"Starke Entscheidungen":"Sicher unterwegs, mit Luft nach oben";
+ const tip=c?"Ein einziges falsches Go wiegt am Berg schwerer als alle richtigen Antworten. Nimm dir diese Hänge noch einmal vor.":e1+e2===0?"Beide Checks saßen bei jedem Hang.":e1>e2?"Übe vor allem Check 1: Bei Stufe 2 zählt die Spur, bei 3 der ganze Hang, bei 4 die Geländekammer.":"Übe vor allem Check 2: Vergleiche Höhe, Exposition und Tageszeit im Lagebericht mit deinem Hang.";
+ show(`<h1 tabindex="-1">${t}</h1><div class="score">${p} / ${max}</div><p>${tip}</p>
+ <section class="card"><table><tr><th>Hang</th><th>Punkte</th></tr>${log.map(l=>`<tr><td>${l.t}${l.crit?`<br><strong class="r">Falsches Go</strong>`:""}</td><td class="${{ok:"g",bad:"r",mid:"w"}[l.cl]}"><strong>${l.pts} / 4</strong></td></tr>`).join("")}</table></section>
+ <button id="b">Neue Runde</button>`);
+ b.onclick=start;
+}
+start();
+</script>
+</body>
+</html>
