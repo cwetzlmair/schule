@@ -26,7 +26,7 @@ p{margin:0 0 12px}
 .lvl{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.94rem}
 .lvl b{display:grid;place-items:center;width:38px;height:38px;border-radius:6px;border:1px solid #0005;font-size:1.25rem;color:#111}
 .l1{background:#ccff66}.l2{background:#ffff00}.l3{background:#ff9900}.l4{background:#ff5a4d}.l5{background:#111;color:#ff6a5e!important;border:3px solid #e00000!important}
-.llb{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:start}
+.llb svg{display:block;width:120px;height:120px;margin:0 auto 14px}
 .llb p{font-size:.95rem}
 dl{display:grid;grid-template-columns:auto auto;gap:5px 14px;margin:0;font-variant-numeric:tabular-nums}
 dt{color:var(--mute)}dd{margin:0;font-weight:600;text-align:right}
@@ -154,7 +154,7 @@ const rules=`<details class="card"><summary>Regelkarte Stop or Go</summary>
 function rose(r){
  let o="";DIR.forEach((d,k)=>{const a=(k*45-22.5-90)*Math.PI/180,b=a+Math.PI/4,q=(t)=>`${(52+36*Math.cos(t)).toFixed(1)},${(52+36*Math.sin(t)).toFixed(1)}`;
  o+=`<path d="M52,52L${q(a)}A36,36 0 0 1 ${q(b)}Z" fill="${r.includes(d)?"#17405c":"#fff"}" stroke="#7d93a3"/>`});
- return`<svg viewBox="0 0 104 104" role="img" aria-label="Gefährdete Expositionen: ${r.join(", ")}">${o}<g font-size="12" font-weight="700" text-anchor="middle" fill="#14293a"><text x="52" y="12">N</text><text x="97" y="56">O</text><text x="52" y="101">S</text><text x="7" y="56">W</text></g></svg>`;
+ return`<svg width="120" height="120" viewBox="0 0 104 104" role="img" aria-label="Gefährdete Expositionen: ${r.join(", ")}">${o}<g font-size="12" font-weight="700" text-anchor="middle" fill="#14293a"><text x="52" y="12">N</text><text x="97" y="56">O</text><text x="52" y="101">S</text><text x="7" y="56">W</text></g></svg>`;
 }
 function scene(s,danger){
  // Seitenprofil im echten Winkel; darüberliegendes Gelände steiler, falls vorhanden
@@ -193,7 +193,7 @@ function play(){
  const s=deck[i];
  show(`${head(0)}<h2 tabindex="-1">${s.t}</h2><p class="mute" style="margin:0">${s.time}</p>${scene(s)}
  <section class="card"><h3>Lawinenlagebericht</h3><div class="levels">${s.bands.map(([l,t])=>`<div class="lvl"><b class="l${l}">${l}</b><span>${NAME[l]}<br><span class="mute">${t}</span></span></div>`).join("")}</div>
- <div class="llb">${rose(s.rose)}<p style="margin:0">${s.text}</p></div></section>
+ <div class="llb"><p class="mute" style="margin:0 0 6px;text-align:center">Gefährdete Expositionen (dunkel)</p>${rose(s.rose)}<p style="margin:0">${s.text}</p></div></section>
  <section class="card"><h3>Dein Einzelhang</h3><dl><dt>Vorhaben</dt><dd>${s.up?"Aufstieg":"Abfahrt"}</dd><dt>Seehöhe</dt><dd>${m(s.h)}</dd><dt>Exposition</dt><dd>${s.a}</dd><dt>Steilste Stelle, Spurbereich</dt><dd>${s.track}°</dd><dt>Steilste Stelle, ganzer Hang</dt><dd>${s.slope}°</dd><dt>Steilste Stelle, Geländekammer</dt><dd>${s.area}°</dd></dl></section>
  <section class="card"><h3>Das siehst du vor Ort</h3><ul>${s.obs.map(o=>`<li>${o}</li>`).join("")}</ul></section>
  ${rules}
