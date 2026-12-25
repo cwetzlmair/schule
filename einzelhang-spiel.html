@@ -176,12 +176,12 @@ function why1(s){
  const [n,v,l]={2:["der Bereich der Spur",s.track,40],3:["der gesamte Hang",s.slope,35],4:["die gesamte Geländekammer",s.area,30]}[s.lv];
  return`Bei Stufe ${s.lv} zählt ${n}: steilste Stelle ${ang(v)}, das Limit liegt bei ${l}°.`;
 }
-const solve=s=>(!check1(s)&&!s.g)||s.p?"stop":s.slope>=35?"single":!s.up?"a30":s.slope>=30?"a10":"normal";
+const solve=s=>(!check1(s)&&!s.g)||s.p?"stop":s.g==="w"&&s.up?"a10":s.slope>=35?"single":!s.up?"a30":s.slope>=30?"a10":"normal";
 function whyG(s){return s.gw||(check1(s)?"Check 1 ist bereits erfüllt, du brauchst keinen Go-Faktor.":s.t==="Die flache Spur im steilen Hang"?"Eine Spur und zwei Personen machen noch keinen „stark verspurten“ Hang.":"Keiner der vier Go-Faktoren trifft hier zu.")}
 function whyD(s,d){
  if(d==="stop"){const c=!check1(s);return c&&s.p?"Beide Checks sagen Stop.":c?"Check 1 sagt Stop, und kein Go-Faktor hebt es auf.":"Check 1 ist erfüllt, aber Check 2 sagt Stop. Das genügt."}
  const ok=s.g?"Der Go-Faktor hebt das Stop aus Check 1 auf, Check 2 ist positiv. ":"Beide Checks sind positiv. ";
- return ok+{single:"Ab 35° geht oder fährt immer nur eine Person.",a30:"In der Abfahrt gelten mindestens 30 m Abstand.",a10:"Im Aufstieg gelten ab 30° mindestens 10 m Abstand.",normal:"Der Hang ist im Aufstieg flacher als 30°."}[d];
+ return ok+{single:"Ab 35° geht oder fährt immer nur eine Person.",a30:"In der Abfahrt gelten mindestens 30 m Abstand.",a10:s.g==="w"?"Im Aufstieg durch dichten Wald reichen mindestens 10 m Abstand. Einzeln zu gehen bringt hier kaum mehr Sicherheit, und die Gruppe verliert sich zwischen den Bäumen leicht aus den Augen.":"Im Aufstieg gelten ab 30° mindestens 10 m Abstand.",normal:"Der Hang ist im Aufstieg flacher als 30°."}[d];
 }
 
 const app=document.getElementById("app");
@@ -195,7 +195,7 @@ const rules=`<details class="card"><summary>Regelkarte Stop or Go</summary>
 <table><tr><th>Stufe</th><th>Limit</th><th>Was zählt</th></tr>
 <tr><td>1</td><td>keines</td><td>einzelne Gefahrenstellen</td></tr><tr><td>2</td><td>unter 40°</td><td>Bereich der Spur</td></tr><tr><td>3</td><td>unter 35°</td><td>gesamter Hang</td></tr><tr><td>4</td><td>unter 30°</td><td>gesamte Geländekammer</td></tr><tr><td>5</td><td>Verzicht</td><td>–</td></tr></table>
 <p style="margin-top:12px">Neigungen sind geschätzt. „35 bis 40°“ hält das 40°-Limit noch ein, überschreitet aber das 35°-Limit.</p><p style="margin-bottom:4px"><strong>Go-Faktoren</strong> können ein Stop aus Check 1 aufheben:</p><ul style="margin-bottom:12px"><li><strong>Stark verspurt:</strong> keine eigene Spur mehr möglich. Gilt nur im Korridor und nur bei trockenem Schnee.</li><li><strong>Dichter Wald:</strong> geschlossen, ohne Lichtungen. Einzelne Bäume zählen nicht.</li><li><strong>Tragfähiger Harschdeckel:</strong> nur solange er wirklich trägt.</li><li><strong>Begünstigte Exposition:</strong> eindeutig im hellen Teil der Rosette. Dann gilt bei Stufe 2 und 3 die nächstniedrigere Stufe.</li></ul><p><strong>Check 2:</strong> Betrifft ein Lawinenproblem diesen Hang? Dann Stop, auch mit Go-Faktor.</p><div class="leg">${PROB.map(p=>`<span>${icon(p,40)}${p}</span>`).join("")}</div>
-<p style="margin:0"><strong>Bei Go</strong> (steilste Stelle im Hang): Aufstieg ab 30° mind. 10 m Abstand, Abfahrt mind. 30 m Abstand, ab 35° immer einzeln.</p></details>`;
+<p style="margin:0"><strong>Bei Go</strong> (steilste Stelle im Hang): Aufstieg ab 30° mind. 10 m Abstand, Abfahrt mind. 30 m Abstand, ab 35° einzeln. Ausnahme: Im Aufstieg durch dichten Wald reichen mind. 10 m Abstand.</p></details>`;
 
 function rose(r){
  let o="";DIR.forEach((d,k)=>{const a=(k*45-22.5-90)*Math.PI/180,b=a+Math.PI/4,q=(t)=>`${(52+36*Math.cos(t)).toFixed(1)},${(52+36*Math.sin(t)).toFixed(1)}`;
