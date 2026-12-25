@@ -71,70 +71,72 @@ const DEC={stop:"STOP – umkehren oder umgehen",normal:"GO – ohne besondere A
 
 /* lv: Stufe am Hang | bands: Anzeige | rose: Expositionen | track/slope/area: Grad in Spur / Hang / Geländekammer */
 const S=[
-{t:"Die Windgangeln am Joch",sea:"Hochwinter",mon:"Ende Jänner",time:"10:15 Uhr, sonnig, Wind lässt nach",lv:3,bands:[[3,"über 2.000 m"],[2,"darunter"]],rose:["N","NO","O"],
+{t:"Die Windgangeln am Joch",fx:"wechte wind ripples crack",sea:"Hochwinter",mon:"Ende Jänner",time:"10:15 Uhr, sonnig, Wind lässt nach",lv:3,bands:[[3,"über 2.000 m"],[2,"darunter"]],rose:["N","NO","O"],
  q:"Triebschnee",text:"Frische Ansammlungen über 2.000 m, vor allem kammnah in Nord- bis Osthängen. Schon ein einzelner Wintersportler kann sie auslösen.",
  h:2250,a:"NO",up:1,track:33,slope:38,area:38,obs:["Am Grat hängt eine frische Wechte.","Windgangeln auf dem Zustieg.","Beim Spuren entsteht ein Riss vor den Skiern."],p:"Triebschnee",
  why:"Höhe, Exposition und Rissbildung passen exakt zum Lagebericht."},
-{t:"Der abgeblasene Rücken",sea:"Hochwinter",mon:"Mitte Februar",time:"9:40 Uhr, klar, windig",lv:3,bands:[[3,"über 2.100 m"],[2,"darunter"]],rose:["N","NO","O","SO"],
+{t:"Der abgeblasene Rücken",fx:"wind stones",sea:"Hochwinter",mon:"Mitte Februar",time:"9:40 Uhr, klar, windig",lv:3,bands:[[3,"über 2.100 m"],[2,"darunter"]],rose:["N","NO","O","SO"],
  q:"Triebschnee",text:"Störanfällige Ansammlungen über 2.100 m in Nord- bis Südosthängen, besonders in Rinnen und Mulden.",
  h:2200,a:"W",up:1,track:24,slope:27,area:27,obs:["Der breite Rücken ist abgeblasen, stellenweise schauen Steine heraus.","Oberhalb und seitlich gibt es keine steileren Hänge.","Keine Alarmzeichen."],p:null,
  why:"Der flache Rücken liegt außerhalb der genannten Expositionen, und es gibt kein Steilgelände darüber."},
-{t:"Die flache Spur im steilen Hang",sea:"Hochwinter",mon:"Mitte Jänner",time:"11:00 Uhr, bewölkt, windstill",lv:3,bands:[[3,"über 2.200 m"],[2,"darunter"]],rose:["NW","N","NO"],
+{t:"Die flache Spur im steilen Hang",fx:"others zig",sea:"Hochwinter",mon:"Mitte Jänner",time:"11:00 Uhr, bewölkt, windstill",lv:3,bands:[[3,"über 2.200 m"],[2,"darunter"]],rose:["NW","N","NO"],
  q:"Altschnee",text:"Schwachschichten in der Altschneedecke über 2.200 m an Schattenhängen. Die Gefahrenstellen sind selbst für Geübte kaum zu erkennen.",
  h:2380,a:"N",up:1,track:31,slope:37,area:37,obs:["Eine geschickt angelegte Spur führt durch den Hang.","Zwei Personen sind vor euch problemlos hinaufgegangen.","Keine sichtbaren Alarmzeichen."],p:"Altschnee",
  why:"Altschnee verrät sich oft durch nichts. Fehlende Alarmzeichen und fremde Spuren sind keine Entwarnung, der Lagebericht zählt."},
-{t:"Die Linse unter dem Kamm",sea:"Hochwinter",mon:"Ende Februar",time:"10:50 Uhr, sonnig",lv:2,bands:[[2,"über 2.400 m"],[1,"darunter"]],rose:["NO","O","SO"],
+{t:"Die Linse unter dem Kamm",fx:"slab cross",sea:"Hochwinter",mon:"Ende Februar",time:"10:50 Uhr, sonnig",lv:2,bands:[[2,"über 2.400 m"],[1,"darunter"]],rose:["NO","O","SO"],
  q:"Triebschnee",text:"Kleine, aber störanfällige Ansammlungen über 2.400 m im kammnahen Steilgelände. Sie sind bei guter Sicht zu erkennen und sollen umgangen werden.",
  h:2550,a:"O",up:1,track:36,slope:38,area:38,obs:["Auf den letzten 40 Metern liegt frischer, matter Schnee.","Er klingt dumpf und fühlt sich gebunden an.","Der Gipfel ist nur noch 15 Minuten entfernt."],p:"Triebschnee",
  why:"Check 1 wäre in Ordnung, doch der Triebschnee liegt genau auf eurer Route. Check 2 stoppt."},
-{t:"Zu lange am Gipfel",sea:"Frühjahr",mon:"Mitte April",time:"13:30 Uhr, warm und diesig",lv:2,bands:[[2,"am Nachmittag"],[1,"am Vormittag"]],rose:["O","SO","S","SW","W"],
+{t:"Zu lange am Gipfel",fx:"balls green curve cross",sea:"Frühjahr",mon:"Mitte April",time:"13:30 Uhr, warm und diesig",lv:2,bands:[[2,"am Nachmittag"],[1,"am Vormittag"]],rose:["O","SO","S","SW","W"],
  q:"Nassschnee",text:"Nach bewölkter Nacht steigt die Gefahr mit der Erwärmung an. Unter 2.600 m sind an besonnten Steilhängen nasse Lawinen möglich.",
  h:2100,a:"SO",up:0,track:33,slope:36,area:36,obs:["In der Nacht hat es kaum abgestrahlt und nicht gefroren.","Ihr brecht bis zum Knie ein.","Schneerollen kommen aus dem Hang."],p:"Nassschnee",
  why:"Kein tragfähiger Deckel, tiefes Einsinken, tageszeitlicher Anstieg: Ihr seid zu spät dran."},
-{t:"Firn zur richtigen Zeit",sea:"Frühjahr",mon:"Anfang April",time:"10:45 Uhr, wolkenlos",lv:1,bands:[[1,"am Vormittag"],[2,"am Nachmittag"]],rose:["SO","S","SW"],
+{t:"Firn zur richtigen Zeit",fx:"green curve bowl",sea:"Frühjahr",mon:"Anfang April",time:"10:45 Uhr, wolkenlos",lv:1,bands:[[1,"am Vormittag"],[2,"am Nachmittag"]],rose:["SO","S","SW"],
  q:"Nassschnee",text:"Nach klarer Nacht am Vormittag günstig. Erst am Nachmittag steigt die Gefahr nasser Lawinen an besonnten Hängen unter 2.700 m.",
  h:2400,a:"S",up:0,track:36,slope:37,area:37,obs:["Der Harschdeckel trägt, nur die obersten Zentimeter sind weich.","Die Nacht war klar und kalt.","In wenigen Minuten seid ihr unten im flachen Kar."],p:null,
  why:"Das Nassschneeproblem wird erst am Nachmittag aktiv. Jetzt trägt der Deckel."},
-{t:"Unterhalb der Gefahrenzone",sea:"Hochwinter",mon:"Anfang Februar",time:"9:15 Uhr, leicht bewölkt",lv:2,bands:[[2,"alle Höhenlagen"]],rose:["N","NO","O"],
+{t:"Unterhalb der Gefahrenzone",fx:"shoulder zig",sea:"Hochwinter",mon:"Anfang Februar",time:"9:15 Uhr, leicht bewölkt",lv:2,bands:[[2,"alle Höhenlagen"]],rose:["N","NO","O"],
  q:"Triebschnee",text:"Einzelne Gefahrenstellen über 2.400 m in Nord- bis Osthängen. Die Altschneedecke ist gut verfestigt.",
  h:2050,a:"NW",up:1,track:32,slope:34,area:34,obs:["Der Schnee ist locker und gleichmäßig, ohne Windzeichen.","Der Hang endet oben auf einer flachen Geländeschulter.","Keine Risse, keine Setzungsgeräusche."],p:null,
  why:"Der Hang liegt tiefer als das Triebschneeproblem und in anderer Exposition. Vor Ort gibt es keine Hinweise darauf."},
-{t:"Pulverhang zum Almboden",sea:"Hochwinter",mon:"Ende Jänner",time:"12:00 Uhr, sonnig und kalt",lv:2,bands:[[2,"alle Höhenlagen"]],rose:["N","NO","O"],
+{t:"Pulverhang zum Almboden",fx:"hut trees curve ridge",sea:"Hochwinter",mon:"Ende Jänner",time:"12:00 Uhr, sonnig und kalt",lv:2,bands:[[2,"alle Höhenlagen"]],rose:["N","NO","O"],
  q:"Altschnee",text:"Vereinzelte Schwachschichten über 2.300 m an sehr steilen Nord- bis Osthängen. Sonst ist die Schneedecke gut verfestigt.",
  h:1800,a:"W",up:0,track:31,slope:33,area:33,obs:["Gesetzter Pulver ohne Windeinfluss.","Über dem Hang liegt ein flacher Rücken.","Er läuft auf dem flachen Almboden bei 1.650 m aus."],p:null,
  why:"Höhe und Exposition liegen klar außerhalb des Altschneeproblems, der Auslauf ist günstig."},
-{t:"Im Talboden unter den Flanken",sea:"Hochwinter",mon:"Anfang Februar",time:"10:30 Uhr, Schneefall, schlechte Sicht",lv:4,bands:[[4,"alle Höhenlagen"]],rose:DIR,
+{t:"Im Talboden unter den Flanken",fx:"snow fog",sea:"Hochwinter",mon:"Anfang Februar",time:"10:30 Uhr, Schneefall, schlechte Sicht",lv:4,bands:[[4,"alle Höhenlagen"]],rose:DIR,
  q:"Neuschnee",text:"60 cm Neuschnee in 24 Stunden mit Wind. Spontane, auch große Lawinen sind aus allen Expositionen möglich und können bis in den Talboden vorstoßen.",
  h:1450,a:"O",up:1,track:8,slope:12,area:39,obs:["Der Weg führt fast eben durch den Talboden zum Talschluss.","Über euch stehen steile, unbewaldete Flanken im Nebel.","Aus dem Nebenkar hört ihr dumpfes Grollen."],p:"Neuschnee",
  why:"Große Lawinen können spontan aus den Flanken abgehen und bis in den Talboden vorstoßen. Flach heißt hier nicht sicher."},
-{t:"Das Fischmaul über der Spur",sea:"Frühwinter",mon:"Mitte Dezember",time:"11:20 Uhr, mild",lv:2,bands:[[2,"unter 2.200 m"],[1,"darüber"]],rose:["SO","S","SW"],
- q:"Gleitschnee",text:"An steilen Wiesenhängen unter 2.200 m sind jederzeit spontane Gleitschneelawinen möglich. Bereiche unter Gleitschneerissen meiden.",
- h:1700,a:"S",up:1,track:28,slope:34,area:34,obs:["Steiler, glatter Wiesenhang.","30 Meter über der Spur klafft ein offener Riss bis zum Boden.","Der Schnee fiel im November auf den noch warmen, ungefrorenen Boden."],p:"Gleitschnee",
+{t:"Das Fischmaul über der Spur",fx:"glide trees green",sea:"Spätwinter",mon:"Mitte März",time:"11:20 Uhr, sonnig und sehr mild",lv:2,bands:[[2,"unter 2.200 m"],[1,"darüber"]],rose:["SO","S","SW"],
+ q:"Gleitschnee",text:"Regen und Schmelzwasser haben die Schneedecke bis zum Boden durchfeuchtet. An steilen Wiesenhängen unter 2.200 m sind zu jeder Tageszeit spontane Gleitschneelawinen möglich. Bereiche unter Gleitschneerissen meiden.",
+ h:1700,a:"S",up:1,track:28,slope:34,area:34,obs:["Steiler, glatter Wiesenhang.","30 Meter über der Spur klafft ein offener Riss bis zum Boden.","Am Rand des Hangs ist der Schnee bis zum Boden nass."],p:"Gleitschnee",
  why:"Unter offenen Gleitschneerissen hält man sich nicht auf: Der Abgang ist zeitlich nicht vorhersehbar."},
-{t:"Nur kurz zur Hütte?",sea:"Hochwinter",mon:"Mitte Jänner",time:"8:30 Uhr, Sturm und Schneefall",lv:5,bands:[[5,"über 1.600 m"],[4,"darunter"]],rose:DIR,
+{t:"Nur kurz zur Hütte?",fx:"snow storm hut2",sea:"Hochwinter",mon:"Mitte Jänner",time:"8:30 Uhr, Sturm und Schneefall",lv:5,bands:[[5,"über 1.600 m"],[4,"darunter"]],rose:DIR,
  q:"Neuschnee",text:"120 cm Neuschnee in 48 Stunden. Zahlreiche sehr große, spontane Lawinen sind zu erwarten, auch bis in Tallagen.",
- h:1750,a:"SW",up:1,track:20,slope:25,area:40,obs:["Die Hütte ist nur 45 Minuten entfernt.","Der Weg quert die Auslaufzone einer steilen Flanke.","Eine Freundin sagt: „Den Weg gehen wir doch immer.“"],p:"Neuschnee",
+ h:1750,a:"SW",up:1,track:20,slope:27,area:39,obs:["Die Hütte ist nur 45 Minuten entfernt.","Der Weg quert die Auslaufzone einer steilen Flanke.","Eine Freundin sagt: „Den Weg gehen wir doch immer.“"],p:"Neuschnee",
  why:"Extreme Neuschneemengen und eine Auslaufzone auf dem Weg. Vertrautheit mit der Route schützt nicht."},
-{t:"Die Traumrinne",sea:"Hochwinter",mon:"Ende Februar",time:"11:45 Uhr, sonnig und kalt",lv:2,bands:[[2,"alle Höhenlagen"]],rose:DIR,
+{t:"Die Traumrinne",fx:"rocks",sea:"Hochwinter",mon:"Ende Februar",time:"11:45 Uhr, sonnig und kalt",lv:2,bands:[[2,"alle Höhenlagen"]],rose:DIR,
  q:"Triebschnee",text:"Nur vereinzelt kleine Ansammlungen in Kammlagen über 2.900 m. Darunter liegen einzelne Gefahrenstellen im extremen Steilgelände aller Expositionen.",
  h:2600,a:"N",up:0,track:41,slope:42,area:42,obs:["Unberührter, gesetzter Pulver, keine Windzeichen.","Keine Risse, keine Setzungsgeräusche.","Alle in der Gruppe wollen hinein."],p:null,
  why:"Der Triebschnee liegt deutlich höher, und vor Ort deutet nichts auf ein Problem. Entscheidend ist hier Check 1."},
-{t:"Zwei Stufen, ein Berg",sea:"Hochwinter",mon:"Mitte Jänner",time:"9:50 Uhr, bewölkt",lv:2,bands:[[3,"über 2.200 m"],[2,"darunter"]],rose:["N","NO","O"],
+{t:"Zwei Stufen, ein Berg",fx:"trees shoulder",sea:"Hochwinter",mon:"Mitte Jänner",time:"9:50 Uhr, bewölkt",lv:2,bands:[[3,"über 2.200 m"],[2,"darunter"]],rose:["N","NO","O"],
  q:"Triebschnee",text:"Störanfällige Ansammlungen über 2.200 m in Nord- bis Osthängen. Unterhalb ist die Schneedecke meist gut verfestigt.",
  h:1900,a:"N",up:1,track:35,slope:36,area:36,obs:["Lockerer Schnee, windgeschützte Lage.","Der Hang endet auf 1.980 m auf einer breiten, flachen Geländeschulter.","Keine Alarmzeichen."],p:null,
  why:"Der ganze Hang liegt unter 2.200 m, also außerhalb des Triebschneeproblems. Weiter oben müsst ihr neu entscheiden."},
-{t:"Wumm!",sea:"Frühwinter",mon:"Ende Dezember",time:"10:05 Uhr, sonnig, kalt",lv:2,bands:[[2,"über 2.200 m"],[1,"darunter"]],rose:["W","NW","N","NO"],
+{t:"Wumm!",fx:"wumm",sea:"Frühwinter",mon:"Ende Dezember",time:"10:05 Uhr, sonnig, kalt",lv:2,bands:[[2,"über 2.200 m"],[1,"darunter"]],rose:["W","NW","N","NO"],
  q:"Altschnee",text:"Kantig aufgebaute Schichten in Bodennähe, entstanden aus dem frühen Schnee, über 2.200 m an West- bis Nordosthängen. Auslösungen sind an einzelnen Stellen möglich.",
  h:2400,a:"NW",up:1,track:34,slope:36,area:36,obs:["Am Hangfuß hört und spürt ihr ein deutliches „Wumm“.","Rundherum sind keine frischen Lawinen zu sehen.","Das Wetter ist perfekt."],p:"Altschnee",
  why:"Ein Setzungsgeräusch ist ein klares Alarmzeichen: Die Schwachschicht ist hier eben gebrochen."}
 ];
 
+/* Neigung wie in der Praxis nur in 5°-Klassen anzeigen; die Klassengrenzen fallen mit den Limits zusammen */
+const ang=v=>{if(v<25)return`ca. ${Math.round(v/5)*5}°`;if(v>=40)return"über 40°";const l=Math.floor(v/5)*5;return`${l} bis ${l+5}°`};
 const check1=s=>s.lv===1?true:s.lv===2?s.track<40:s.lv===3?s.slope<35:s.lv===4?s.area<30:false;
 function why1(s){
  if(s.lv===1)return"Bei Stufe 1 gibt es kein generelles Limit.";
  if(s.lv===5)return"Bei Stufe 5 gilt: Verzicht.";
  const [n,v,l]={2:["der Bereich der Spur",s.track,40],3:["der gesamte Hang",s.slope,35],4:["die gesamte Geländekammer",s.area,30]}[s.lv];
- return`Bei Stufe ${s.lv} zählt ${n}: steilste Stelle ${v}°, erlaubt sind unter ${l}°.`;
+ return`Bei Stufe ${s.lv} zählt ${n}: steilste Stelle ${ang(v)}, das Limit liegt bei ${l}°.`;
 }
 const solve=s=>!check1(s)||s.p?"stop":s.slope>=35?"single":!s.up?"a30":s.slope>=30?"a10":"normal";
 function whyD(s,d){
@@ -152,7 +154,7 @@ function show(h){app.innerHTML=h;scrollTo(0,0);const t=app.querySelector("[tabin
 const rules=`<details class="card"><summary>Regelkarte Stop or Go</summary>
 <table><tr><th>Stufe</th><th>Limit</th><th>Was zählt</th></tr>
 <tr><td>1</td><td>keines</td><td>einzelne Gefahrenstellen</td></tr><tr><td>2</td><td>unter 40°</td><td>Bereich der Spur</td></tr><tr><td>3</td><td>unter 35°</td><td>gesamter Hang</td></tr><tr><td>4</td><td>unter 30°</td><td>gesamte Geländekammer</td></tr><tr><td>5</td><td>Verzicht</td><td>–</td></tr></table>
-<p style="margin-top:12px"><strong>Check 2:</strong> Betrifft ein Lawinenproblem diesen Hang? Dann Stop.</p><div class="leg">${PROB.map(p=>`<span>${icon(p,40)}${p}</span>`).join("")}</div>
+<p style="margin-top:12px">Neigungen sind geschätzt. „35 bis 40°“ hält das 40°-Limit noch ein, überschreitet aber das 35°-Limit.</p><p><strong>Check 2:</strong> Betrifft ein Lawinenproblem diesen Hang? Dann Stop.</p><div class="leg">${PROB.map(p=>`<span>${icon(p,40)}${p}</span>`).join("")}</div>
 <p style="margin:0"><strong>Bei Go</strong> (steilste Stelle im Hang): Aufstieg ab 30° mind. 10 m Abstand, Abfahrt mind. 30 m Abstand, ab 35° immer einzeln.</p></details>`;
 
 function rose(r){
@@ -161,24 +163,52 @@ function rose(r){
  return`<svg width="120" height="120" viewBox="0 0 104 104" role="img" aria-label="Gefährdete Expositionen: ${r.join(", ")}">${o}<g font-size="12" font-weight="700" text-anchor="middle" fill="#14293a"><text x="52" y="12">N</text><text x="97" y="56">O</text><text x="52" y="101">S</text><text x="7" y="56">W</text></g></svg>`;
 }
 function scene(s,danger){
- // Seitenprofil im echten Winkel; darüberliegendes Gelände steiler, falls vorhanden
- const rad=x=>x*Math.PI/180,x0=110,y0=205,w=s.area>s.slope?170:215,x1=x0+w,y1=y0-w*Math.tan(rad(s.slope));
- let line=`${x0},${y0} ${x1},${y1.toFixed(1)}`,tx=x1,ty=y1;
- if(s.area>s.slope){tx=x1+85;ty=y1-85*Math.tan(rad(s.area));line+=` ${tx},${ty.toFixed(1)}`}
- const f=s.up?.28:.72,sx=x0+w*f,sy=y0-(y0-y1)*f;
- const man=(x,y,c)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${-s.slope})"><path d="M-9 0H10" stroke="#14293a" stroke-width="2"/></g><g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path d="M0-1V-12" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cy="-18" r="3.6" fill="#14293a"/></g>`;
- const grey=/Schneefall|Sturm|bewölkt|diesig/.test(s.time)&&!/leicht/.test(s.time);
- return`<svg class="scene" viewBox="0 0 440 240" role="img" aria-label="Hangprofil, steilste Stelle im Hang ${s.slope} Grad${s.area>s.slope?`, darüber Gelände mit ${s.area} Grad`:""}">
- <rect width="440" height="240" fill="${grey?"#b9c7d0":"#a9d0e6"}"/>${grey?"":`<circle cx="60" cy="48" r="17" fill="#ffe08a"/>`}
- <path d="M0 175L70 120 120 150 200 85 280 140 350 90 440 150V240H0Z" fill="${grey?"#a3b4bf":"#8db7cf"}"/>
- <polygon points="0,212 ${line} ${tx+40},${(ty+4).toFixed(1)} 440,${(ty+30).toFixed(1)} 440,240 0,240" fill="#fff"/>
- <polyline points="0,212 ${line}" fill="none" stroke="#7795a8" stroke-width="2"/>
- ${danger?`<polyline points="${line}" fill="none" stroke="#b3261e" stroke-width="6" stroke-linecap="round"/>`:""}
- <path d="M${x0+46} ${y0}A46 46 0 0 0 ${(x0+46*Math.cos(rad(s.slope))).toFixed(1)} ${(y0-46*Math.sin(rad(s.slope))).toFixed(1)}M${x0} ${y0}h64" fill="none" stroke="#14293a" stroke-width="1.5"/>
- <text x="${x0+58}" y="${y0-9}" font-size="15" font-weight="700" fill="#14293a">${s.slope}°</text>
- ${s.area>s.slope?`<text x="${tx-24}" y="${(ty+62).toFixed(1)}" font-size="15" font-weight="700" fill="#14293a">${s.area}°</text>`:""}
- ${man(sx,sy,"#d9591c")}${man(sx-22,sy+22*Math.tan(rad(s.slope)),"#1f6fa0")}
- </svg>`;
+ const X=new Set(s.fx.split(" ")),has=k=>X.has(k),T=d=>Math.tan(d*Math.PI/180),steep=s.area>s.slope,n=v=>(+v).toFixed(1);
+ // Profil: Hangfuß flacher, Mitte steilste Stelle, oben etwas flacher
+ let pt=[[90,232]];const seg=(w,t)=>{const l=pt[pt.length-1];pt.push([l[0]+w,l[1]-w*t])};
+ if(steep){seg(130,T(s.slope));seg(150,T(s.area))}else{seg(50,T(s.slope)*.65);seg(120,T(s.slope));seg(50,T(s.slope)*.8)}
+ const top=pt[pt.length-1],L=pt.map(q=>n(q[0])+","+n(q[1])).join(" ");
+ const Y=x=>{for(let k=1;k<pt.length;k++)if(x<=pt[k][0]){const a=pt[k-1],b=pt[k];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return top[1]};
+ const end=has("shoulder")?[[top[0]+62,top[1]-2],[440,top[1]-48]]:has("ridge")?[[440,top[1]-7]]:[[top[0]+24,top[1]+4],[440,top[1]+50]];
+ const E=end.map(q=>n(q[0])+","+n(q[1])).join(" ");
+ const strip=(a,b,d)=>{let o=[],u=[];for(let x=a;x<=b;x+=5){const f=(x-a)/(b-a);o.push(n(x)+","+n(Y(x)));u.unshift(n(x)+","+n(Y(x)+d*Math.sin(Math.PI*Math.min(1,.12+f*.8))))}return o.concat(u).join(" ")};
+ const grey=/Schneefall|Sturm|bewölkt|diesig/.test(s.time)&&!/leicht/.test(s.time),storm=has("storm"),north=/N/.test(s.a),spring=has("green");
+ const hr=parseFloat(s.time),sx=50+(hr-8)*42,sy=spring?34:62-(hr-8)*5;
+ const sky=storm?"#93a3ae":grey?"#bcc9d1":spring?"#93cbea":"#a5d1ea",far=storm?"#83949f":grey?"#a5b5bf":"#86b3cd";
+ const man=(x,c,k=1)=>{const d=s.up?1:-1,y=Y(x),a=Math.atan2(Y(x-6)-Y(x+6),12)*-180/Math.PI;return`<g transform="translate(${n(x)} ${n(y)}) scale(${k})"><path d="M-12 0H12" transform="rotate(${n(a)})" stroke="#14293a" stroke-width="2.2" stroke-linecap="round"/><g transform="scale(${d} 1)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${s.up?"M-3 0L0-9 5-2":"M-1 0L4-5 -1-10"}" stroke="#22394a" stroke-width="3.2"/><path d="${s.up?"M0-9L2-19":"M-1-10L4-18"}" stroke="${c}" stroke-width="6"/><path d="${s.up?"M2-16L9-12 12 3":"M3-16L9-12 0-3"}" stroke="#22394a" stroke-width="1.4"/><circle cx="${s.up?4:7}" cy="-25" r="3.8" fill="#14293a" stroke="none"/></g></g>`};
+ const tree=(x,k=1,y=Y(x))=>`<g transform="translate(${n(x)} ${n(y+2)}) scale(${k})"><path d="M0 0V-6" stroke="#5a4634" stroke-width="3"/><path d="M-10-5L0-20 10-5ZM-8-14L0-28 8-14ZM-5-23L0-35 5-23Z" fill="#2f5d4c"/><path d="M-5-23L0-35 5-23 0-26Z" fill="#fff"/></g>`;
+ const hut=(x,y)=>`<g transform="translate(${n(x)} ${n(y)})"><path d="M-13 1V-13H13V1Z" fill="#7a5237"/><path d="M-17-12L0-25 17-12Z" fill="#fff" stroke="#6d8291"/><path d="M-3 1V-8H4V1Z" fill="#3d2a1d"/></g>`;
+ const px=s.up?(steep?165:has("crack")?205:190):232;
+ let back="",mid="",front="";
+ if(has("rocks"))back+=`<path d="M${n(top[0]-120)} ${n(Y(top[0]-120)+6)}l10-34 14 6 12-36 16 4 14-32 18 6 14-26 22 14 24 60V270H${n(top[0]-120)}Z" fill="#5f6e79"/><path d="M${n(top[0]-94)} ${n(Y(top[0]-94)-22)}l12-24M${n(top[0]-44)} ${n(Y(top[0]-44)-14)}l12-24" stroke="#dfe8ee" stroke-width="3"/>`;
+ if(has("trees"))back+=(has("glide")?[104,124]:has("hut")?[104,122,292]:[112,132,240,262,282]).map((x,k)=>tree(x,[.9,1.1,.8,1,.75][k])).join("");
+ if(has("cross"))back+=`<path d="M${n(top[0]+4)} ${n(top[1]+3)}v-30m-8 9h16" stroke="#4a3a2c" stroke-width="3"/>`;
+ if(has("green"))mid+=`<path d="M0 238q26-7 50 0t34-2l-14 10H0Z" fill="#8aa35c"/><path d="M18 247q14-5 30 0Z" fill="#7b6a48"/>`;
+ if(has("stones"))mid+=[128,150,222,246,268,284].map((x,k)=>`<path d="M${x-6} ${n(Y(x)+3)}l3-${5+k%3*2} 6-1 4 6Z" fill="#6b7780"/>`).join("");
+ if(has("slab"))mid+=`<polygon points="${strip(250,308,24)}" fill="#a9bfce" stroke="#6f8ea3"/>`;
+ if(has("ripples"))mid+=[118,134,150,166].map(x=>`<path d="M${x} ${n(Y(x)+9)}q7-7 13-2" fill="none" stroke="#8aa5b7" stroke-width="2"/>`).join("");
+ if(has("zig"))mid+=`<path d="M112 ${n(Y(112)+9)}L${"150 176 200 230 252 276".split(" ").map((x,k)=>x+" "+n(Y(+x)+(k%2?7:24))).join("L")}" fill="none" stroke="#7f9bae" stroke-width="2" stroke-dasharray="6 3"/>`;
+ if(has("curve"))mid+=`<path d="M${px+14} ${n(Y(px+14)+6)}${[256,276,294].map((x,k)=>`Q${x-8} ${n(Y(x-8)+(k%2?2:26))} ${x} ${n(Y(x)+9)}`).join("")}" fill="none" stroke="#8aa5b7" stroke-width="2"/>`;
+ if(has("glide"))mid+=`<polygon points="${[[252,-1],[278,-1],[270,20],[246,20]].map(([x,o])=>x+","+n(Y(x)+o)).join(" ")}" fill="#7d6540" stroke="#4e3f28" stroke-width="1.5"/>${[256,262,268].map(x=>`<path d="M${x} ${n(Y(x)+15)}l-2-6m2 6l3-6" stroke="#9dad5c" stroke-width="1.6"/>`).join("")}`;
+ if(has("balls"))mid+=[[150,15],[178,18],[200,12]].map(([x,o],k)=>`<path d="M${x} ${n(Y(x)+o)}L${x+26} ${n(Y(x+26)+o)}" stroke="#a9bccb" stroke-width="2"/><circle cx="${x}" cy="${n(Y(x)+o)}" r="${4+k}" fill="#fff" stroke="#7795a8" stroke-width="1.5"/>`).join("");
+ if(has("wechte"))mid+=`<path d="M${n(top[0]+22)} ${n(top[1]+4)}Q${n(top[0]+6)} ${n(top[1]-15)} ${n(top[0]-21)} ${n(top[1]-5)}q12 1 14 15Z" fill="#fff" stroke="#7795a8" stroke-width="2"/>`;
+ if(has("crack"))mid+=`<path d="M${px+18} ${n(Y(px+18))}l5 7-4 5 7 8-3 7 7 7" fill="none" stroke="#14293a" stroke-width="2.4"/>`;
+ if(has("wumm"))mid+=`<path d="M112 ${n(Y(112)+17)}L${[140,170,200,226].map(x=>x+" "+n(Y(x)+17)).join("L")}" fill="none" stroke="#14293a" stroke-width="2" stroke-dasharray="7 4"/><text x="84" y="${n(Y(150)-52)}" font-size="17" font-weight="800" fill="#14293a">Wumm!</text>`;
+ if(has("others"))front+=man(258,"#7a5a96",.7)+man(276,"#4d7d55",.7);
+ if(has("hut"))front+=hut(44,238);
+ if(has("hut2"))front+=hut(208,Y(208)+2);
+ if(has("wind"))front+=`<path d="M${n(top[0]-8)} ${n(top[1]-14)}q28-14 50-3t48-7M${n(top[0]+6)} ${n(top[1]-25)}q24-11 42-3t40-6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+ if(has("fog"))front+=`<path d="M150 112q60-34 130-24t160-10v46q-70 12-130 0t-160-12Z" fill="#dbe3e8" opacity=".7"/>`;
+ if(has("snow"))for(let k=0;k<46;k++){const x=k*97%440,y=k*61%225;front+=storm?`<path d="M${x} ${y}l-13 6" stroke="#fff" stroke-width="2"/>`:`<circle cx="${x}" cy="${y}" r="${1.6+k%3*.5}" fill="#fff"/>`}
+ const lab=(x,y,v)=>`<text x="${n(x)}" y="${n(Math.min(y,260))}" font-size="15" font-weight="700" text-anchor="middle" fill="#14293a">${ang(v)}</text>`;
+ return`<svg class="scene" width="440" height="270" viewBox="0 0 440 270" role="img" aria-label="${s.sea}, ${s.up?"Aufstieg":"Abfahrt"}, Hangprofil: steilste Stelle im Hang ${ang(s.slope)}${steep?`, darüber Gelände mit ${ang(s.area)}`:""}">
+ <rect width="440" height="270" fill="${sky}"/>${has("snow")?"":`<circle cx="${n(sx)}" cy="${n(sy)}" r="${spring?19:15}" fill="${grey?"#e6eaeb":"#ffe08a"}"/>`}${grey&&!has("snow")?`<path d="M${n(sx-32)} ${n(sy+20)}q-2-17 16-15 8-15 25-6 20-2 18 21Z" fill="#dfe6ea"/>`:""}
+ <path d="M0 190L60 130 105 165 180 98 250 150 330 92 440 165V270H0Z" fill="${far}"/><path d="M60 130l-17 17 11-3 7 6 9-7 9 3ZM180 98l-21 19 13-3 9 8 11-8 12 4Z" fill="#fff" opacity=".7"/>
+ ${back}<polygon points="0,239 ${L} ${E} 440,270 0,270" fill="${north?"#e9f0f5":"#fff"}"/>
+ <polyline points="0,239 ${L} ${E}" fill="none" stroke="#7795a8" stroke-width="2"/>
+ ${mid}${danger?`<polyline points="${L}" fill="none" stroke="#b3261e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`:""}
+ ${has("fog")?front:""}${man(px,"#d9591c")}${man(px-30,"#1f6fa0")}${has("fog")?"":front}
+ ${steep?lab(150,257,s.slope)+lab(335,Y(300)+44,s.area):lab(262,Y(205)+44,s.slope)}</svg>`;
 }
 
 function start(){
@@ -199,7 +229,7 @@ function play(){
  <section class="card"><h3>Lawinenlagebericht</h3><div class="levels">${s.bands.map(([l,t])=>`<div class="lvl"><b class="l${l}">${l}</b><span>${NAME[l]}<br><span class="mute">${t}</span></span></div>`).join("")}</div>
  <div class="prob">${icon(s.q,64)}<span>${s.q}</span></div>
  <div class="llb"><p class="mute" style="margin:0 0 6px;text-align:center">Gefährdete Expositionen (dunkel)</p>${rose(s.rose)}<p style="margin:0">${s.text}</p></div></section>
- <section class="card"><h3>Dein Einzelhang</h3><dl><dt>Vorhaben</dt><dd>${s.up?"Aufstieg":"Abfahrt"}</dd><dt>Seehöhe am Hang</dt><dd>${m(s.h)}</dd><dt>Exposition</dt><dd>${s.a}</dd><dt>Steilste Stelle, Spurbereich</dt><dd>${s.track}°</dd><dt>Steilste Stelle, ganzer Hang</dt><dd>${s.slope}°</dd><dt>Steilste Stelle, Geländekammer</dt><dd>${s.area}°</dd></dl></section>
+ <section class="card"><h3>Dein Einzelhang</h3><dl><dt>Vorhaben</dt><dd>${s.up?"Aufstieg":"Abfahrt"}</dd><dt>Seehöhe am Hang</dt><dd>${m(s.h)}</dd><dt>Exposition</dt><dd>${s.a}</dd><dt>Steilste Stelle, Spurbereich</dt><dd>${ang(s.track)}</dd><dt>Steilste Stelle, ganzer Hang</dt><dd>${ang(s.slope)}</dd><dt>Steilste Stelle, Geländekammer</dt><dd>${ang(s.area)}</dd></dl><p class="mute" style="margin:10px 0 0">Neigungen geschätzt, in 5°-Schritten.</p></section>
  <section class="card"><h3>Das siehst du vor Ort</h3><ul>${s.obs.map(o=>`<li>${o}</li>`).join("")}</ul></section>
  ${rules}
  <form class="card" id="f"><fieldset><legend>Check 1: Ist das Neigungslimit eingehalten?</legend>${radios("c1",[["j","Ja"],["n","Nein"]],"two")}</fieldset>
