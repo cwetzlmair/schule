@@ -126,8 +126,46 @@ const S=[
 {t:"Wumm!",fx:"wumm",sea:"Frühwinter",mon:"Ende Dezember",time:"10:05 Uhr, sonnig, kalt",lv:2,bands:[[2,"über 2.200 m"],[1,"darunter"]],rose:["W","NW","N","NO"],
  q:"Altschnee",text:"Kantig aufgebaute Schichten in Bodennähe, entstanden aus dem frühen Schnee, über 2.200 m an West- bis Nordosthängen. Auslösungen sind an einzelnen Stellen möglich.",
  h:2400,a:"NW",up:1,track:34,slope:36,area:36,obs:["Am Hangfuß hört und spürt ihr ein deutliches „Wumm“.","Rundherum sind keine frischen Lawinen zu sehen.","Das Wetter ist perfekt."],p:"Altschnee",
- why:"Ein Setzungsgeräusch ist ein klares Alarmzeichen: Die Schwachschicht ist hier eben gebrochen."}
+ why:"Ein Setzungsgeräusch ist ein klares Alarmzeichen: Die Schwachschicht ist hier eben gebrochen."},
+
+/* Szenarien mit Go-Faktoren: g = gültiger Faktor, gw = Begründung */
+{t:"Die wilde Piste",fx:"tracked",sea:"Hochwinter",mon:"Mitte Februar",time:"11:30 Uhr, sonnig, windstill",lv:3,bands:[[3,"über 2.200 m"],[2,"darunter"]],rose:["N","NO","O"],
+ q:"Triebschnee",text:"Älterer Triebschnee über 2.200 m in Nord- bis Osthängen ist stellenweise noch störanfällig, vor allem in wenig befahrenem Gelände.",
+ h:2350,a:"NO",up:0,track:36,slope:37,area:37,obs:["Varianten-Klassiker neben dem Skigebiet: Unzählige Spuren laufen ineinander, eine eigene ist nicht mehr möglich.","Seit fünf Tagen kein Neuschnee und kein Wind.","Der Schnee ist trocken, ihr bleibt im verspurten Korridor."],p:null,g:"v",
+ gw:"Eine eigene Spur ist nicht mehr möglich, und der Schnee ist trocken. Das gilt nur innerhalb des Korridors.",
+ why:"Der Triebschnee ist in diesem Korridor flächig zerfahren. Schon wenige Meter daneben betrifft euch das Problem wieder."},
+{t:"Ein paar Spuren im Pulver",fx:"few",sea:"Hochwinter",mon:"Ende Jänner",time:"10:40 Uhr, sonnig und kalt",lv:3,bands:[[3,"über 2.200 m"],[2,"darunter"]],rose:["W","NW","N","NO"],
+ q:"Altschnee",text:"Schwachschichten im Altschnee über 2.200 m an West- bis Nordosthängen. Einzelne Personen können Lawinen auslösen, die Stellen sind nicht erkennbar.",
+ h:2450,a:"NW",up:0,track:35,slope:38,area:38,obs:["Einige schöne Einzelspuren ziehen durch den Hang.","Dazwischen ist reichlich Platz für eure eigenen.","„Da sind heute schon einige gefahren“, sagt jemand."],p:"Altschnee",
+ gw:"Ein paar Spuren sind nicht „stark verspurt“. Solange zwischen den Spuren Platz ist, sagt das nichts über die Stabilität.",
+ why:"Höhe und Exposition passen zum Altschneeproblem. Die nächste Spur kann genau die Schwachstelle treffen."},
+{t:"Aufstieg im Fichtenwald",fx:"forest",sea:"Hochwinter",mon:"Mitte Jänner",time:"9:20 Uhr, bewölkt",lv:3,bands:[[3,"alle Höhenlagen"]],rose:DIR,
+ q:"Neuschnee",text:"40 cm Neuschnee seit vorgestern. Er kann im freien Steilgelände aller Expositionen von einzelnen Personen ausgelöst werden.",
+ h:1400,a:"N",up:1,track:34,slope:36,area:36,obs:["Der Fichtenwald ist geschlossen und dicht, ihr schlängelt euch zwischen den Stämmen durch.","Keine Lichtungen, Schneisen oder Lawinenrinnen entlang der Route.","Auch oberhalb steht durchgehend dichter Wald."],p:null,g:"w",
+ gw:"Der Wald ist geschlossen und dicht, ohne Schneisen, auch über euch.",
+ why:"Der Lagebericht nennt das freie Steilgelände. An der Waldgrenze oder auf einer Lichtung müsst ihr neu entscheiden."},
+{t:"Ein paar Lärchen",fx:"larch",sea:"Hochwinter",mon:"Anfang Februar",time:"10:20 Uhr, leicht bewölkt",lv:3,bands:[[3,"über 1.600 m"],[2,"darunter"]],rose:DIR,
+ q:"Neuschnee",text:"50 cm Neuschnee der letzten zwei Tage sind auf der glatten Altschneedecke schlecht gebunden. Auslösung schon durch einzelne Personen möglich.",
+ h:1850,a:"W",up:1,track:33,slope:37,area:37,obs:["Einzelne Lärchen stehen weit verteilt im Hang.","Der Hang ist zwischen den Bäumen durchgehend offen.","„Wir sind ja eh im Wald“, meint jemand."],p:"Neuschnee",
+ gw:"Einzelne Bäume und lichter Wald bieten keinen Lawinenschutz.",
+ why:"Der schlecht gebundene Neuschnee liegt durchgehend im offenen Hang, die Lärchen halten ihn nicht."},
+{t:"Der tragende Deckel",fx:"harsch green curve bowl",sea:"Frühjahr",mon:"Mitte April",time:"9:50 Uhr, wolkenlos",lv:2,bands:[[2,"alle Höhenlagen"]],rose:["O","SO","S","SW","W"],
+ q:"Nassschnee",text:"Klare Nacht mit guter Abstrahlung. Mit der tageszeitlichen Erwärmung sind ab Mittag an besonnten Hängen nasse Lawinen möglich.",
+ h:2500,a:"SO",up:0,track:41,slope:41,area:41,obs:["Der Harschdeckel ist dick und trägt überall, auch zu Fuß.","Nur der oberste Zentimeter ist aufgefirnt.","Der Auslauf ist flach und frei, ohne Felsen."],p:null,g:"h",
+ gw:"Der Deckel trägt im ganzen Hang. Er verliert seine Wirkung aber im Lauf des Vormittags.",
+ why:"Das Nassschneeproblem beginnt erst ab Mittag. Jetzt ist die Schneedecke gefroren und trägt. In so steilem Harsch bleibt die Absturzgefahr."},
+{t:"Verspurt, aber durchnässt",fx:"tracked balls green",sea:"Frühjahr",mon:"Ende April",time:"13:10 Uhr, sonnig und sehr warm",lv:3,bands:[[3,"am Nachmittag"],[2,"am Vormittag"]],rose:["O","SO","S","SW","W"],
+ q:"Nassschnee",text:"Starke Durchfeuchtung unter 2.800 m. Am Nachmittag sind an besonnten Hängen nasse Lawinen zu erwarten, auch spontan.",
+ h:2300,a:"O",up:0,track:35,slope:37,area:37,obs:["Der Hang ist komplett zerfahren, Spur an Spur.","Die Spuren sind tief und sulzig, ihr brecht bis zum Knie durch.","In der Früh hat der Deckel noch getragen."],p:"Nassschnee",
+ gw:"„Stark verspurt“ gilt nur bei trockener Schneedecke, und der Harschdeckel ist bereits aufgeweicht.",
+ why:"Durchfeuchteter Schnee verliert seine Festigkeit, egal wie viele Spuren darin liegen."},
+{t:"Die Sonnenseite",fx:"zig cross",sea:"Hochwinter",mon:"Ende Februar",time:"10:30 Uhr, sonnig",lv:3,bands:[[3,"über 2.000 m"],[2,"darunter"]],rose:["NW","N","NO","O"],
+ q:"Triebschnee",text:"Störanfälliger Triebschnee über 2.000 m in Nordwest- über Nord- bis Osthängen. Südseitig ist die Schneedecke deutlich günstiger.",
+ h:2250,a:"SW",up:1,track:36,slope:37,area:37,obs:["Der Schnee ist gesetzt, ohne Windzeichen.","Der ganze Hang schaut gleichmäßig nach Südwesten.","Keine Risse, keine Setzungsgeräusche."],p:null,g:"e",
+ gw:"Südwest liegt eindeutig im hellen Teil der Rosette. Damit gilt die nächstniedrigere Stufe 2: Es zählt der Spurbereich mit dem 40°-Limit.",
+ why:"Der Hang liegt klar außerhalb der genannten Expositionen, und vor Ort gibt es keinen Triebschnee."}
 ];
+const GO={v:"Stark verspurt",w:"Dichter Wald",h:"Tragfähiger Harschdeckel",e:"Begünstigte Exposition","-":"Keiner oder nicht nötig"};
 
 /* Neigung wie in der Praxis nur in 5°-Klassen anzeigen; die Klassengrenzen fallen mit den Limits zusammen */
 const ang=v=>{if(v<25)return`ca. ${Math.round(v/5)*5}°`;if(v>=40)return"über 40°";const l=Math.floor(v/5)*5;return`${l} bis ${l+5}°`};
@@ -138,10 +176,12 @@ function why1(s){
  const [n,v,l]={2:["der Bereich der Spur",s.track,40],3:["der gesamte Hang",s.slope,35],4:["die gesamte Geländekammer",s.area,30]}[s.lv];
  return`Bei Stufe ${s.lv} zählt ${n}: steilste Stelle ${ang(v)}, das Limit liegt bei ${l}°.`;
 }
-const solve=s=>!check1(s)||s.p?"stop":s.slope>=35?"single":!s.up?"a30":s.slope>=30?"a10":"normal";
+const solve=s=>(!check1(s)&&!s.g)||s.p?"stop":s.slope>=35?"single":!s.up?"a30":s.slope>=30?"a10":"normal";
+function whyG(s){return s.gw||(check1(s)?"Check 1 ist bereits erfüllt, du brauchst keinen Go-Faktor.":s.t==="Die flache Spur im steilen Hang"?"Eine Spur und zwei Personen machen noch keinen „stark verspurten“ Hang.":"Keiner der vier Go-Faktoren trifft hier zu.")}
 function whyD(s,d){
- if(d==="stop"){const c=!check1(s);return c&&s.p?"Beide Checks sagen Stop.":c?"Check 1 sagt Stop. Das genügt.":"Check 1 ist erfüllt, aber Check 2 sagt Stop. Das genügt."}
- return{single:"Beide Checks sind positiv. Ab 35° geht oder fährt immer nur eine Person.",a30:"Beide Checks sind positiv. In der Abfahrt gelten mindestens 30 m Abstand.",a10:"Beide Checks sind positiv. Im Aufstieg gelten ab 30° mindestens 10 m Abstand.",normal:"Beide Checks sind positiv, und der Hang ist im Aufstieg flacher als 30°."}[d];
+ if(d==="stop"){const c=!check1(s);return c&&s.p?"Beide Checks sagen Stop.":c?"Check 1 sagt Stop, und kein Go-Faktor hebt es auf.":"Check 1 ist erfüllt, aber Check 2 sagt Stop. Das genügt."}
+ const ok=s.g?"Der Go-Faktor hebt das Stop aus Check 1 auf, Check 2 ist positiv. ":"Beide Checks sind positiv. ";
+ return ok+{single:"Ab 35° geht oder fährt immer nur eine Person.",a30:"In der Abfahrt gelten mindestens 30 m Abstand.",a10:"Im Aufstieg gelten ab 30° mindestens 10 m Abstand.",normal:"Der Hang ist im Aufstieg flacher als 30°."}[d];
 }
 
 const app=document.getElementById("app");
@@ -154,7 +194,7 @@ function show(h){app.innerHTML=h;scrollTo(0,0);const t=app.querySelector("[tabin
 const rules=`<details class="card"><summary>Regelkarte Stop or Go</summary>
 <table><tr><th>Stufe</th><th>Limit</th><th>Was zählt</th></tr>
 <tr><td>1</td><td>keines</td><td>einzelne Gefahrenstellen</td></tr><tr><td>2</td><td>unter 40°</td><td>Bereich der Spur</td></tr><tr><td>3</td><td>unter 35°</td><td>gesamter Hang</td></tr><tr><td>4</td><td>unter 30°</td><td>gesamte Geländekammer</td></tr><tr><td>5</td><td>Verzicht</td><td>–</td></tr></table>
-<p style="margin-top:12px">Neigungen sind geschätzt. „35 bis 40°“ hält das 40°-Limit noch ein, überschreitet aber das 35°-Limit.</p><p><strong>Check 2:</strong> Betrifft ein Lawinenproblem diesen Hang? Dann Stop.</p><div class="leg">${PROB.map(p=>`<span>${icon(p,40)}${p}</span>`).join("")}</div>
+<p style="margin-top:12px">Neigungen sind geschätzt. „35 bis 40°“ hält das 40°-Limit noch ein, überschreitet aber das 35°-Limit.</p><p style="margin-bottom:4px"><strong>Go-Faktoren</strong> können ein Stop aus Check 1 aufheben:</p><ul style="margin-bottom:12px"><li><strong>Stark verspurt:</strong> keine eigene Spur mehr möglich. Gilt nur im Korridor und nur bei trockenem Schnee.</li><li><strong>Dichter Wald:</strong> geschlossen, ohne Lichtungen. Einzelne Bäume zählen nicht.</li><li><strong>Tragfähiger Harschdeckel:</strong> nur solange er wirklich trägt.</li><li><strong>Begünstigte Exposition:</strong> eindeutig im hellen Teil der Rosette. Dann gilt bei Stufe 2 und 3 die nächstniedrigere Stufe.</li></ul><p><strong>Check 2:</strong> Betrifft ein Lawinenproblem diesen Hang? Dann Stop, auch mit Go-Faktor.</p><div class="leg">${PROB.map(p=>`<span>${icon(p,40)}${p}</span>`).join("")}</div>
 <p style="margin:0"><strong>Bei Go</strong> (steilste Stelle im Hang): Aufstieg ab 30° mind. 10 m Abstand, Abfahrt mind. 30 m Abstand, ab 35° immer einzeln.</p></details>`;
 
 function rose(r){
@@ -181,6 +221,8 @@ function scene(s,danger){
  const px=s.up?(steep?165:has("crack")?205:190):232;
  let back="",mid="",front="";
  if(has("rocks"))back+=`<path d="M${n(top[0]-120)} ${n(Y(top[0]-120)+6)}l10-34 14 6 12-36 16 4 14-32 18 6 14-26 22 14 24 60V270H${n(top[0]-120)}Z" fill="#5f6e79"/><path d="M${n(top[0]-94)} ${n(Y(top[0]-94)-22)}l12-24M${n(top[0]-44)} ${n(Y(top[0]-44)-14)}l12-24" stroke="#dfe8ee" stroke-width="3"/>`;
+ if(has("forest"))back+=[100,113,127,139,152,164,178,205,217,229,241,254,266,279,291,303].map((x,k)=>tree(x,[1.15,1.35,1.2,1.45][k%4])).join("")+[322,342,364,388,412].map(x=>tree(x,1.25,top[1]+4+Math.max(0,x-top[0]-24)*46/(416-top[0]))).join("");
+ if(has("larch"))back+=[128,236,290].map((x,k)=>`<g transform="translate(${x} ${n(Y(x)+2)}) scale(${[1,1.15,.9][k]})" fill="none" stroke="#7a6248" stroke-linecap="round"><path d="M0 0V-38" stroke-width="2.6"/><path d="M0-10l-10 4M0-13l10 4M0-20l-8 3M0-23l8 3M0-30l-5 2M0-32l5 2" stroke-width="1.5"/></g>`).join("");
  if(has("trees"))back+=(has("glide")?[104,124]:has("hut")?[104,122,292]:[112,132,240,262,282]).map((x,k)=>tree(x,[.9,1.1,.8,1,.75][k])).join("");
  if(has("cross"))back+=`<path d="M${n(top[0]+4)} ${n(top[1]+3)}v-30m-8 9h16" stroke="#4a3a2c" stroke-width="3"/>`;
  if(has("green"))mid+=`<path d="M0 238q26-7 50 0t34-2l-14 10H0Z" fill="#8aa35c"/><path d="M18 247q14-5 30 0Z" fill="#7b6a48"/>`;
@@ -189,6 +231,10 @@ function scene(s,danger){
  if(has("ripples"))mid+=[118,134,150,166].map(x=>`<path d="M${x} ${n(Y(x)+9)}q7-7 13-2" fill="none" stroke="#8aa5b7" stroke-width="2"/>`).join("");
  if(has("zig"))mid+=`<path d="M112 ${n(Y(112)+9)}L${"150 176 200 230 252 276".split(" ").map((x,k)=>x+" "+n(Y(+x)+(k%2?7:24))).join("L")}" fill="none" stroke="#7f9bae" stroke-width="2" stroke-dasharray="6 3"/>`;
  if(has("curve"))mid+=`<path d="M${px+14} ${n(Y(px+14)+6)}${[256,276,294].map((x,k)=>`Q${x-8} ${n(Y(x-8)+(k%2?2:26))} ${x} ${n(Y(x)+9)}`).join("")}" fill="none" stroke="#8aa5b7" stroke-width="2"/>`;
+ const wave=(o,ph,h,a=118,b=304)=>{let q="";for(let x=a;x<=b;x+=4)q+=(q?"L":"M")+x+" "+n(Y(x)+o+h*Math.sin(x/9+ph));return q};
+ if(has("tracked"))mid+=`<path d="${[0,1.3,2.6,3.9,5.2,.7,2,3.3].map((v,k)=>wave(9+k*3.2,v,4.5)).join("")}" fill="none" stroke="#7f9bae" stroke-width="1.5"/>`;
+ if(has("few"))mid+=`<path d="${[0,2,4].map((v,k)=>wave(8+k*12,v,3)).join("")}" fill="none" stroke="#7f9bae" stroke-width="1.6"/>`;
+ if(has("harsch"))mid+=`<path d="M92 ${n(Y(92)+4)}L${[140,200,260,308].map(x=>x+" "+n(Y(x)+4)).join("L")}" fill="none" stroke="#a9d3ea" stroke-width="7"/><path d="${[125,165,205,285].map(x=>`M${x} ${n(Y(x)-13)}v9M${x-4} ${n(Y(x)-8.5)}h8`).join("")}" stroke="#fff" stroke-width="2"/>`;
  if(has("glide"))mid+=`<polygon points="${[[252,-1],[278,-1],[270,20],[246,20]].map(([x,o])=>x+","+n(Y(x)+o)).join(" ")}" fill="#7d6540" stroke="#4e3f28" stroke-width="1.5"/>${[256,262,268].map(x=>`<path d="M${x} ${n(Y(x)+15)}l-2-6m2 6l3-6" stroke="#9dad5c" stroke-width="1.6"/>`).join("")}`;
  if(has("balls"))mid+=[[150,15],[178,18],[200,12]].map(([x,o],k)=>`<path d="M${x} ${n(Y(x)+o)}L${x+26} ${n(Y(x+26)+o)}" stroke="#a9bccb" stroke-width="2"/><circle cx="${x}" cy="${n(Y(x)+o)}" r="${4+k}" fill="#fff" stroke="#7795a8" stroke-width="1.5"/>`).join("");
  if(has("wechte"))mid+=`<path d="M${n(top[0]+22)} ${n(top[1]+4)}Q${n(top[0]+6)} ${n(top[1]-15)} ${n(top[0]-21)} ${n(top[1]-5)}q12 1 14 15Z" fill="#fff" stroke="#7795a8" stroke-width="2"/>`;
@@ -208,18 +254,17 @@ function scene(s,danger){
  <polyline points="0,239 ${L} ${E}" fill="none" stroke="#7795a8" stroke-width="2"/>
  ${mid}${danger?`<polyline points="${L}" fill="none" stroke="#b3261e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`:""}
  ${has("fog")?front:""}${man(px,"#d9591c")}${man(px-30,"#1f6fa0")}${has("fog")?"":front}
- ${steep?lab(150,257,s.slope)+lab(335,Y(300)+44,s.area):lab(262,Y(205)+44,s.slope)}</svg>`;
+ ${steep?lab(150,257,s.slope)+lab(335,Y(300)+44,s.area):lab(262,Y(205)+(has("tracked")||has("few")?56:44),s.slope)}</svg>`;
 }
 
 function start(){
  show(`<h1 tabindex="-1">Einzelhang:<br>Stop oder Go?</h1>
  <p>Du stehst vor dem Hang, die Gruppe schaut dich an. Lies den Lagebericht, prüfe das Gelände und entscheide.</p>
  ${scene(S[0])}
- <div class="card"><h3>So läuft es ab</h3><ul><li>8 Hänge aus ${S.length} Szenarien, jedes Mal neu gemischt</li><li>Pro Hang: Check 1, Check 2, Entscheidung</li><li>Bis zu 4 Punkte pro Hang, danach die Auflösung</li><li>Ein falsches Go zählt als kritischer Fehler</li></ul></div>
+ <div class="card"><h3>So läuft es ab</h3><ul><li>10 Hänge aus ${S.length} Szenarien, jedes Mal neu gemischt</li><li>Pro Hang: Check 1, Go-Faktor, Check 2, Entscheidung</li><li>Bis zu 5 Punkte pro Hang, danach die Auflösung</li><li>Ein falsches Go zählt als kritischer Fehler</li></ul></div>
  ${rules}<button id="b">Los geht’s</button>
- <p class="mute" style="margin-top:16px">Vereinfachtes Lernspiel nach dem Konzept des Österreichischen Alpenvereins, kein offizielles Produkt. Alle Lageberichte sind erfunden, Go-Faktoren sind weggelassen. Es ersetzt weder Lawinenkurs noch aktuellen Lagebericht. Symbole der Lawinenprobleme: EAWS (avalanches.org).</p>`);
- b.onclick=()=>{const n=3+(Math.random()*2|0),g=shuffle(S.filter(s=>solve(s)!=="stop")),x=shuffle(S.filter(s=>solve(s)==="stop"));
-  deck=shuffle([...g.slice(0,n),...x.slice(0,8-n)]);i=0;log=[];play()};
+ <p class="mute" style="margin-top:16px">Vereinfachtes Lernspiel nach dem Konzept des Österreichischen Alpenvereins, kein offizielles Produkt. Alle Lageberichte sind erfunden. Go-Faktoren setzen in der Praxis Erfahrung voraus: Im Zweifel gelten die Limits aus Check 1. Es ersetzt weder Lawinenkurs noch aktuellen Lagebericht. Symbole der Lawinenprobleme: EAWS (avalanches.org).</p>`);
+ b.onclick=()=>{let g,f;do{deck=shuffle(S).slice(0,10);g=deck.filter(s=>solve(s)!=="stop").length;f=deck.filter(s=>s.gw).length}while(g<4||g>6||f<3||f>5);i=0;log=[];play()};
 }
 const head=(done)=>`<div class="top"><span>Hang ${i+1} von ${deck.length}</span><span>${pts()} Punkte</span></div><div class="bar"><i style="width:${(i+done)/deck.length*100}%"></i></div>`;
 const radios=(n,o,c="")=>`<div class="opts ${c}">${o.map(([v,t])=>`<label><input type="radio" name="${n}" value="${v}"><span>${t}</span></label>`).join("")}</div>`;
@@ -233,32 +278,33 @@ function play(){
  <section class="card"><h3>Das siehst du vor Ort</h3><ul>${s.obs.map(o=>`<li>${o}</li>`).join("")}</ul></section>
  ${rules}
  <form class="card" id="f"><fieldset><legend>Check 1: Ist das Neigungslimit eingehalten?</legend>${radios("c1",[["j","Ja"],["n","Nein"]],"two")}</fieldset>
+ <fieldset><legend>Go-Faktor: Hebt einer das Stop aus Check 1 auf?</legend>${radios("g",Object.entries(GO),"two")}</fieldset>
  <fieldset><legend>Check 2: Welches Lawinenproblem betrifft diesen Hang?</legend>${radios("c2",[...PROB.map(p=>[p,p]),["-",NONE]],"two")}</fieldset>
  <fieldset><legend>Deine Entscheidung</legend>${radios("d",Object.entries(DEC))}</fieldset>
  <button id="b" disabled>Entscheidung treffen</button></form>`);
- f.onchange=()=>{const d=new FormData(f);b.disabled=!(d.get("c1")&&d.get("c2")&&d.get("d"))};
- f.onsubmit=e=>{e.preventDefault();const d=new FormData(f);if(!b.disabled)result(s,d.get("c1"),d.get("c2"),d.get("d"))};
+ f.onchange=()=>{const d=new FormData(f);b.disabled=!(d.get("c1")&&d.get("g")&&d.get("c2")&&d.get("d"))};
+ f.onsubmit=e=>{e.preventDefault();const d=new FormData(f);if(!b.disabled)result(s,d.get("c1"),d.get("c2"),d.get("d"),d.get("g"))};
 }
-function result(s,c1,c2,d){
- const r1=check1(s)?"j":"n",r2=s.p||"-",rd=solve(s),k1=c1===r1,k2=c2===r2;
- const crit=rd==="stop"&&d!=="stop",careful=rd!=="stop"&&d==="stop",dp=d===rd?2:crit?0:1,p=dp+k1+k2;
+function result(s,c1,c2,d,g){
+ const r1=check1(s)?"j":"n",r2=s.p||"-",rd=solve(s),k1=c1===r1,k2=c2===r2,rg=s.g||"-",kg=g===rg;
+ const crit=rd==="stop"&&d!=="stop",careful=rd!=="stop"&&d==="stop",dp=d===rd?2:crit?0:1,p=dp+k1+k2+kg;
  const cl=d===rd?"ok":crit?"bad":"mid";
  const head1=d===rd?(rd==="stop"?"Richtig: STOP":"Richtig: GO"):crit?"Kritischer Fehler":careful?"Vorsichtig entschieden":"GO stimmt, die Maßnahme nicht";
- const sub=crit?"Dieses Go hätte die Gruppe einem hohen Lawinenrisiko ausgesetzt.":careful?"Nach den Regeln wäre ein Go möglich gewesen. Verzichten ist trotzdem immer erlaubt.":d===rd?(k1&&k2?"Auch deine Begründung stimmt.":"Bei der Begründung lohnt sich ein zweiter Blick."):"Zu geringe Vorsicht oder unnötiger Aufwand: Schau dir die Standardmaßnahme an.";
- log.push({t:s.t,pts:p,cl,crit,k1,k2});
+ const sub=crit?"Dieses Go hätte die Gruppe einem hohen Lawinenrisiko ausgesetzt.":careful?"Nach den Regeln wäre ein Go möglich gewesen. Verzichten ist trotzdem immer erlaubt.":d===rd?(k1&&k2&&kg?"Auch deine Begründung stimmt.":"Bei der Begründung lohnt sich ein zweiter Blick."):"Zu geringe Vorsicht oder unnötiger Aufwand: Schau dir die Standardmaßnahme an.";
+ log.push({t:s.t,pts:p,cl,crit,k1,k2,kg});
  const row=(n,k,you,right,why)=>`<div class="res"><strong class="${k?"g":"r"}">${k?"✓":"✗"} ${n}: ${right}</strong>${k?"":`<span class="mute">Deine Antwort: ${you}</span>`}<p>${why}</p></div>`;
  const c1t=v=>v==="j"?"Limit eingehalten":"Limit nicht eingehalten",c2t=v=>v==="-"?NONE:v;
- show(`${head(1)}<section class="card verdict ${cl}"><h2 tabindex="-1">${head1}</h2><p>${sub}</p><p style="margin-top:8px"><strong>+${p} von 4 Punkten</strong></p></section>
- ${scene(s,rd==="stop")}<section class="card">${row("Check 1",k1,c1t(c1),c1t(r1),why1(s))}${row("Check 2",k2,c2t(c2),c2t(r2),s.why)}${row("Entscheidung",d===rd,DEC[d],DEC[rd],whyD(s,rd))}</section>
+ show(`${head(1)}<section class="card verdict ${cl}"><h2 tabindex="-1">${head1}</h2><p>${sub}</p><p style="margin-top:8px"><strong>+${p} von 5 Punkten</strong></p></section>
+ ${scene(s,rd==="stop")}<section class="card">${row("Check 1",k1,c1t(c1),c1t(r1),why1(s))}${row("Go-Faktor",kg,GO[g],GO[rg],whyG(s))}${row("Check 2",k2,c2t(c2),c2t(r2),s.why)}${row("Entscheidung",d===rd,DEC[d],DEC[rd],whyD(s,rd))}</section>
  <button id="b">${i+1<deck.length?"Nächster Hang":"Zur Auswertung"}</button>`);
  b.onclick=()=>{i++;i<deck.length?play():end()};
 }
 function end(){
- const p=pts(),max=deck.length*4,c=log.filter(l=>l.crit).length,e1=log.filter(l=>!l.k1).length,e2=log.filter(l=>!l.k2).length;
+ const p=pts(),max=deck.length*5,c=log.filter(l=>l.crit).length,e1=log.filter(l=>!l.k1).length,e2=log.filter(l=>!l.k2).length,eg=log.filter(l=>!l.kg).length;
  const t=c?`${c} ${c===1?"kritischer Fehler":"kritische Fehler"}`:p>=max*.85?"Starke Entscheidungen":"Sicher unterwegs, mit Luft nach oben";
- const tip=c?"Ein einziges falsches Go wiegt am Berg schwerer als alle richtigen Antworten. Nimm dir diese Hänge noch einmal vor.":e1+e2===0?"Beide Checks saßen bei jedem Hang.":e1>e2?"Übe vor allem Check 1: Bei Stufe 2 zählt die Spur, bei 3 der ganze Hang, bei 4 die Geländekammer.":"Übe vor allem Check 2: Vergleiche Höhe, Exposition und Tageszeit im Lagebericht mit deinem Hang.";
+ const tip=c?"Ein einziges falsches Go wiegt am Berg schwerer als alle richtigen Antworten. Nimm dir diese Hänge noch einmal vor.":e1+e2+eg===0?"Beide Checks und die Go-Faktoren saßen bei jedem Hang.":eg>=e1&&eg>=e2?"Übe vor allem die Go-Faktoren: Sie gelten nur, wenn ihre Bedingungen ganz erfüllt sind.":e1>e2?"Übe vor allem Check 1: Bei Stufe 2 zählt die Spur, bei 3 der ganze Hang, bei 4 die Geländekammer.":"Übe vor allem Check 2: Vergleiche Höhe, Exposition und Tageszeit im Lagebericht mit deinem Hang.";
  show(`<h1 tabindex="-1">${t}</h1><div class="score">${p} / ${max}</div><p>${tip}</p>
- <section class="card"><table><tr><th>Hang</th><th>Punkte</th></tr>${log.map(l=>`<tr><td>${l.t}${l.crit?`<br><strong class="r">Falsches Go</strong>`:""}</td><td class="${{ok:"g",bad:"r",mid:"w"}[l.cl]}"><strong>${l.pts} / 4</strong></td></tr>`).join("")}</table></section>
+ <section class="card"><table><tr><th>Hang</th><th>Punkte</th></tr>${log.map(l=>`<tr><td>${l.t}${l.crit?`<br><strong class="r">Falsches Go</strong>`:""}</td><td class="${{ok:"g",bad:"r",mid:"w"}[l.cl]}"><strong>${l.pts} / 5</strong></td></tr>`).join("")}</table></section>
  <button id="b">Neue Runde</button>`);
  b.onclick=start;
 }
