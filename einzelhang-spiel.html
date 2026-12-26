@@ -21,6 +21,7 @@ p{margin:0 0 12px}
 .prob{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.1rem;margin:0 0 14px}.prob img{flex:none;display:block}
 .leg{display:grid;gap:8px;margin:0 0 12px}.leg span{display:flex;align-items:center;gap:10px}
 .top{display:flex;justify-content:space-between;font-weight:600;font-size:.92rem;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.top{align-items:center;gap:8px}.re{width:auto;min-width:124px;min-height:44px;padding:6px 12px;background:#fff;color:var(--deep);border:1.5px solid var(--deep);font-size:.9rem}.re[data-ok]{background:var(--stop);border-color:var(--stop);color:#fff}
 .bar{height:6px;background:#cfdbe3;border-radius:3px;margin-bottom:16px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--deep)}
 .scene{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);margin:12px 0 14px}
@@ -188,7 +189,40 @@ const S=[
  q:"Triebschnee",text:"Kleine Triebschneeansammlungen über 2.200 m in Nord- bis Osthängen. Sonst ist die Schneedecke meist gut verfestigt.",
  h:1950,a:"W",up:1,track:32,slope:33,area:33,obs:["Beliebte Tour, der Hang ist komplett zerfahren.","Der Schnee ist trocken und gesetzt.","Der Gipfel liegt auf 2.020 m, es gibt keine Windzeichen."],p:null,
  gw:"Check 1 ist bereits erfüllt. Die vielen Spuren sind ein gutes Zeichen, aber du brauchst hier keinen Go-Faktor.",
- why:"Der Hang liegt tiefer als das Triebschneeproblem und in einer anderen Exposition."}
+ why:"Der Hang liegt tiefer als das Triebschneeproblem und in einer anderen Exposition."},
+{t:"Der erste Schnee",fx:"bare stones slab",sea:"Frühwinter",mon:"Ende November",time:"10:20 Uhr, sonnig und kalt",lv:2,bands:[[2,"über 2.400 m"],[1,"darunter"]],rose:["N","NO","O"],
+ q:"Triebschnee",text:"Insgesamt liegt noch wenig Schnee. Über 2.400 m hat der Wind Rinnen und Mulden in Nord- bis Osthängen mit störanfälligem Triebschnee gefüllt.",
+ h:2550,a:"NO",up:1,track:36,slope:38,area:38,obs:["Auf den Rücken schauen Steine und Gras heraus.","Nur die Mulde vor euch ist gut gefüllt, der Schnee wirkt gebunden.","„Bei so wenig Schnee kann ja nichts sein“, sagt jemand."],p:"Triebschnee",
+ why:"Wenig Schnee heißt nicht wenig Gefahr: Ausgerechnet dort, wo genug zum Skifahren liegt, liegt der Triebschnee."},
+{t:"Regen auf Pulver",fx:"rain trees",sea:"Hochwinter",mon:"Anfang Februar",time:"10:00 Uhr, bewölkt, Regen",lv:3,bands:[[3,"unter 2.000 m"],[2,"darüber"]],rose:DIR,
+ q:"Nassschnee",text:"Mit einer Warmfront regnet es bis 2.000 m hinauf. Der Regen schwächt die bisher trockene Schneedecke rasch, spontane nasse Lawinen sind in allen Expositionen möglich.",
+ h:1650,a:"O",up:1,track:32,slope:34,area:34,obs:["Gestern lag hier noch trockener Pulver.","Es regnet seit drei Stunden, die Schneeoberfläche ist nass und schwer.","Der Hang ist offen, nur am Rand stehen einzelne Bäume."],p:"Nassschnee",
+ why:"Regen auf trockenen Schnee ist ein klares Warnsignal. Das Nassschneeproblem gibt es auch mitten im Winter und in jeder Exposition."},
+{t:"Eine Handvoll Pulver",fx:"snow curve ridge",sea:"Hochwinter",mon:"Mitte Jänner",time:"11:15 Uhr, schwacher Schneefall, windstill",lv:1,bands:[[2,"über 2.500 m"],[1,"darunter"]],rose:DIR,
+ q:"Neuschnee",text:"15 cm lockerer Neuschnee, gefallen ohne Wind auf eine gut verfestigte Schneedecke. Nur über 2.500 m gibt es mit etwas Wind einzelne Gefahrenstellen im Steilgelände.",
+ h:2000,a:"NW",up:0,track:32,slope:33,area:33,obs:["Der Neuschnee ist federleicht und ungebunden.","Keine Windzeichen, keine Risse.","Die Sicht reicht bis zum flachen Auslauf."],p:null,
+ why:"Wenig, lockerer Schnee ohne Wind und eine stabile Unterlage: Das Problem beginnt erst weit über euch."},
+{t:"Die sanfte Almwiese",fx:"snow hut shoulder",sea:"Hochwinter",mon:"Ende Jänner",time:"9:30 Uhr, Schneefall, gute Sicht",lv:4,bands:[[4,"alle Höhenlagen"]],rose:DIR,
+ q:"Neuschnee",text:"70 cm Neuschnee in zwei Tagen. Im Steilgelände und in dessen Auslaufbereichen sind große Lawinen möglich, auch spontan. Touren nur in flachem Gelände ohne Steilhänge darüber.",
+ h:1300,a:"S",up:1,track:20,slope:22,area:22,obs:["Weite, sanfte Almwiesen, laut Karte nirgends steiler als 25°.","Weder über noch neben euch gibt es Steilhänge.","Auch der Zustieg führt nicht unter Steilhängen durch."],p:null,
+ why:"Die ganze Geländekammer ist flach, und ihr seid in keinem Auslaufbereich. Bei Stufe 4 bleiben nur solche Ziele."},
+{t:"Noch im Flachen",fx:"wumm others",px:122,sea:"Hochwinter",mon:"Anfang Jänner",time:"10:30 Uhr, sonnig und kalt",lv:3,bands:[[3,"über 2.000 m"],[2,"darunter"]],rose:["W","NW","N","NO","O"],
+ q:"Altschnee",text:"Ausgeprägte Schwachschichten über 2.000 m an West- über Nord- bis Osthängen. Auch Fernauslösungen aus flachem Gelände sind möglich.",
+ h:2200,a:"N",up:1,track:20,slope:37,area:37,obs:["Ihr quert nur den flachen Hangfuß, der Steilhang beginnt direkt über euch.","Beim Betreten macht es „Wumm“.","Zwei Personen einer anderen Gruppe steigen oben im Hang."],p:"Altschnee",
+ why:"Ihr könnt den Steilhang vom Flachen aus auslösen, und er würde euch am Hangfuß treffen. Bei Stufe 3 zählt deshalb der ganze Hang."},
+{t:"Firn am Westhang",fx:"harsch green curve cross",sea:"Frühjahr",mon:"Anfang April",time:"12:15 Uhr, wolkenlos",lv:2,bands:[[2,"alle Höhenlagen"]],rose:["O","SO","S","SW","W"],
+ q:"Nassschnee",text:"Nach klarer Nacht weichen Osthänge schon am Vormittag auf, Südhänge gegen Mittag und Westhänge erst am späteren Nachmittag. Dann sind dort nasse Lawinen möglich.",
+ h:2700,a:"W",up:0,track:33,slope:34,area:34,obs:["Der Deckel trägt, die obersten zwei Zentimeter sind aufgefirnt.","Der Hang bekommt erst seit Kurzem Sonne.","Der Osthang gegenüber ist schon tief und faul."],p:null,
+ why:"Der Westhang bekommt spät Sonne, das Problem beginnt hier erst am Nachmittag. Exposition und Uhrzeit gehören zusammen."},
+{t:"Gestern verspurt, heute verweht",fx:"snowed slab wind",sea:"Hochwinter",mon:"Mitte Februar",time:"9:45 Uhr, sonnig, noch windig",lv:3,bands:[[3,"über 2.000 m"],[2,"darunter"]],rose:["N","NO","O","SO"],
+ q:"Triebschnee",text:"25 cm Neuschnee und stürmischer Westwind in der Nacht. Über 2.000 m liegt in Nord- bis Südosthängen frischer Triebschnee, den schon einzelne Personen auslösen können.",
+ h:2300,a:"O",up:0,track:35,slope:38,area:38,obs:["Gestern war der Hang komplett zerfahren.","Heute sind die alten Spuren unter einer glatten Schneeschicht verschwunden.","Der Schnee ist gebunden, am Rand entsteht ein kurzer Riss."],p:"Triebschnee",
+ gw:"„Stark verspurt“ muss der Hang jetzt sein. Die Spuren von gestern liegen unter dem neuen Triebschnee.",
+ why:"Über Nacht ist ein neues Schneebrett auf den alten Spuren entstanden. Der Riss bestätigt es."},
+{t:"Über dem Problem",fx:"zig cross",sea:"Spätwinter",mon:"Mitte März",time:"9:40 Uhr, sonnig",lv:2,bands:[[2,"alle Höhenlagen"]],rose:["W","NW","N","NO"],
+ q:"Altschnee",text:"Schwachschichten vor allem zwischen 2.000 und 2.400 m an West- bis Nordosthängen. In höheren Lagen und südseitig ist die Schneedecke gut verfestigt.",
+ h:2700,a:"SO",up:1,track:32,slope:33,area:33,obs:["Der Schnee ist kompakt und trägt gut.","Euer Zustieg verlief durchgehend südseitig.","Keine Risse, keine Setzungsgeräusche."],p:null,
+ why:"Höhe und Exposition liegen klar außerhalb des Altschneeproblems. Bei der Abfahrt über eine andere Seite müsst ihr neu entscheiden."}
 ];
 const GO={v:"Stark verspurt",w:"Dichter Wald",h:"Tragfähiger Harschdeckel",e:"Begünstigte Exposition","-":"Keiner oder nicht nötig"};
 
@@ -243,7 +277,7 @@ function scene(s,danger){
  const man=(x,c,k=1)=>{const d=s.up?1:-1,y=Y(x),a=Math.atan2(Y(x-6)-Y(x+6),12)*-180/Math.PI;return`<g transform="translate(${n(x)} ${n(y)}) scale(${k})"><path d="M-12 0H12" transform="rotate(${n(a)})" stroke="#14293a" stroke-width="2.2" stroke-linecap="round"/><g transform="scale(${d} 1)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${s.up?"M-3 0L0-9 5-2":"M-1 0L4-5 -1-10"}" stroke="#22394a" stroke-width="3.2"/><path d="${s.up?"M0-9L2-19":"M-1-10L4-18"}" stroke="${c}" stroke-width="6"/><path d="${s.up?"M2-16L9-12 12 3":"M3-16L9-12 0-3"}" stroke="#22394a" stroke-width="1.4"/><circle cx="${s.up?4:7}" cy="-25" r="3.8" fill="#14293a" stroke="none"/></g></g>`};
  const tree=(x,k=1,y=Y(x))=>`<g transform="translate(${n(x)} ${n(y+2)}) scale(${k})"><path d="M0 0V-6" stroke="#5a4634" stroke-width="3"/><path d="M-10-5L0-20 10-5ZM-8-14L0-28 8-14ZM-5-23L0-35 5-23Z" fill="#2f5d4c"/><path d="M-5-23L0-35 5-23 0-26Z" fill="#fff"/></g>`;
  const hut=(x,y)=>`<g transform="translate(${n(x)} ${n(y)})"><path d="M-13 1V-13H13V1Z" fill="#7a5237"/><path d="M-17-12L0-25 17-12Z" fill="#fff" stroke="#6d8291"/><path d="M-3 1V-8H4V1Z" fill="#3d2a1d"/></g>`;
- const px=s.up?(steep?165:has("crack")?205:190):232;
+ const px=s.px?s.px:s.up?(steep?165:has("crack")?205:190):232;
  let back="",mid="",front="";
  if(has("rocks"))back+=`<path d="M${n(top[0]-120)} ${n(Y(top[0]-120)+6)}l10-34 14 6 12-36 16 4 14-32 18 6 14-26 22 14 24 60V270H${n(top[0]-120)}Z" fill="#5f6e79"/><path d="M${n(top[0]-94)} ${n(Y(top[0]-94)-22)}l12-24M${n(top[0]-44)} ${n(Y(top[0]-44)-14)}l12-24" stroke="#dfe8ee" stroke-width="3"/>`;
  if(has("forest"))back+=[100,113,127,139,152,164,178,205,217,229,241,254,266,279,291,303].map((x,k)=>has("gap")&&x>200&&x<276?"":tree(x,[1.15,1.35,1.2,1.45][k%4])).join("")+[322,342,364,388,412].map(x=>tree(x,1.25,top[1]+4+Math.max(0,x-top[0]-24)*46/(416-top[0]))).join("");
@@ -263,6 +297,8 @@ function scene(s,danger){
  if(has("harsch"))mid+=`<path d="M92 ${n(Y(92)+4)}L${[140,200,260,308].map(x=>x+" "+n(Y(x)+4)).join("L")}" fill="none" stroke="#a9d3ea" stroke-width="7"/><path d="${[125,165,205,285].map(x=>`M${x} ${n(Y(x)-13)}v9M${x-4} ${n(Y(x)-8.5)}h8`).join("")}" stroke="#fff" stroke-width="2"/>`;
  if(has("thin"))mid+=`<path d="M100 ${n(Y(100)+4)}L${[140,200,260,300].map(x=>x+" "+n(Y(x)+4)).join("L")}" fill="none" stroke="#8cc0dd" stroke-width="3.5" stroke-dasharray="17 6 9 5"/><path d="${[128,214,246,272].map(x=>`M${x} ${n(Y(x)+4)}l3 13 4-8 4 9 2-15`).join("")}" fill="none" stroke="#7795a8" stroke-width="1.5"/>`;
  if(has("lee"))mid+=`<path d="M${n(top[0]+24)} ${n(top[1]+4)}L${n(top[0]+84)} ${n(top[1]+4+60*46/(416-top[0]))}q-26 26-48 14t-12-33Z" fill="#a9bfce" stroke="#6f8ea3"/>`;
+ if(has("bare"))mid+=`<path d="M0 240L90 233L126 ${n(Y(126)+2)}q-30 20-62 17T0 262Z" fill="#8a7a55"/><path d="M14 247q20-6 38 0t30-2" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;
+ if(has("snowed"))mid+=`<path d="${[0,1.3,2.6,3.9].map((v,k)=>wave(24+k*4,v,4)).join("")}" fill="none" stroke="#b9cbd7" stroke-width="1.3" stroke-dasharray="4 4"/><path d="M118 ${n(Y(118)+13)}L${[140,200,260,304].map(x=>x+" "+n(Y(x)+13)).join("L")}" fill="none" stroke="#7f9bae" stroke-width="1.6"/>`;
  if(has("glide"))mid+=`<polygon points="${[[252,-1],[278,-1],[270,20],[246,20]].map(([x,o])=>x+","+n(Y(x)+o)).join(" ")}" fill="#7d6540" stroke="#4e3f28" stroke-width="1.5"/>${[256,262,268].map(x=>`<path d="M${x} ${n(Y(x)+15)}l-2-6m2 6l3-6" stroke="#9dad5c" stroke-width="1.6"/>`).join("")}`;
  if(has("balls"))mid+=[[150,15],[178,18],[200,12]].map(([x,o],k)=>`<path d="M${x} ${n(Y(x)+o)}L${x+26} ${n(Y(x+26)+o)}" stroke="#a9bccb" stroke-width="2"/><circle cx="${x}" cy="${n(Y(x)+o)}" r="${4+k}" fill="#fff" stroke="#7795a8" stroke-width="1.5"/>`).join("");
  if(has("wechte"))mid+=`<path d="M${n(top[0]+22)} ${n(top[1]+4)}Q${n(top[0]+6)} ${n(top[1]-15)} ${n(top[0]-21)} ${n(top[1]-5)}q12 1 14 15Z" fill="#fff" stroke="#7795a8" stroke-width="2"/>`;
@@ -273,6 +309,7 @@ function scene(s,danger){
  if(has("hut2"))front+=hut(208,Y(208)+2);
  if(has("wind"))front+=`<path d="M${n(top[0]-8)} ${n(top[1]-14)}q28-14 50-3t48-7M${n(top[0]+6)} ${n(top[1]-25)}q24-11 42-3t40-6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
  if(has("fog"))front+=`<path d="M150 112q60-34 130-24t160-10v46q-70 12-130 0t-160-12Z" fill="#dbe3e8" opacity=".7"/>`;
+ if(has("rain"))for(let k=0;k<60;k++){const x=k*97%440,y=k*61%235;front+=`<path d="M${x} ${y}l-4 12" stroke="#4f7893" stroke-width="1.3"/>`}
  if(has("snow"))for(let k=0;k<46;k++){const x=k*97%440,y=k*61%225;front+=storm?`<path d="M${x} ${y}l-13 6" stroke="#fff" stroke-width="2"/>`:`<circle cx="${x}" cy="${y}" r="${1.6+k%3*.5}" fill="#fff"/>`}
  const lab=(x,y,v)=>`<text x="${n(x)}" y="${n(Math.min(y,260))}" font-size="15" font-weight="700" text-anchor="middle" fill="#14293a">${ang(v)}</text>`;
  return`<svg class="scene" width="440" height="270" viewBox="0 0 440 270" role="img" aria-label="${s.sea}, ${s.up?"Aufstieg":"Abfahrt"}, Hangprofil: steilste Stelle im Hang ${ang(s.slope)}${steep?`, darüber Gelände mit ${ang(s.area)}`:""}">
@@ -285,16 +322,20 @@ function scene(s,danger){
  ${steep?lab(150,257,s.slope)+lab(335,Y(300)+44,s.area):lab(262,Y(205)+(has("tracked")||has("few")?56:44),s.slope)}</svg>`;
 }
 
+function neu(){let g,f;do{deck=shuffle(S).slice(0,10);g=deck.filter(s=>solve(s)!=="stop").length;f=deck.filter(s=>s.gw).length}while(g<4||g>6||f<3||f>5);i=0;log=[];play()}
+// Erster Tipp fragt nach, zweiter startet eine neue Runde
+function restart(e){if(e.dataset.ok)return neu();e.dataset.ok=1;e.textContent="Wirklich neu?";setTimeout(()=>{delete e.dataset.ok;e.textContent="Neu starten"},4000)}
 function start(){
  show(`<h1 tabindex="-1">Einzelhang:<br>Stop oder Go?</h1>
  <p>Du stehst vor dem Hang, die Gruppe schaut dich an. Lies den Lagebericht, prüfe das Gelände und entscheide.</p>
  ${scene(S[0])}
  <div class="card"><h3>So läuft es ab</h3><ul><li>10 Hänge aus ${S.length} Szenarien, jedes Mal neu gemischt</li><li>Pro Hang: Check 1, Go-Faktor, Check 2, Entscheidung</li><li>Bis zu 5 Punkte pro Hang, danach die Auflösung</li><li>Ein falsches Go zählt als kritischer Fehler</li></ul></div>
  ${rules}<button id="b">Los geht’s</button>
- <p class="mute" style="margin-top:16px">Vereinfachtes Lernspiel nach dem Konzept des Österreichischen Alpenvereins, kein offizielles Produkt. Alle Lageberichte sind erfunden. Go-Faktoren setzen in der Praxis Erfahrung voraus: Im Zweifel gelten die Limits aus Check 1. Es ersetzt weder Lawinenkurs noch aktuellen Lagebericht. Symbole der Lawinenprobleme: EAWS (avalanches.org).</p>`);
- b.onclick=()=>{let g,f;do{deck=shuffle(S).slice(0,10);g=deck.filter(s=>solve(s)!=="stop").length;f=deck.filter(s=>s.gw).length}while(g<4||g>6||f<3||f>5);i=0;log=[];play()};
+ <p class="mute" style="margin-top:16px">Vereinfachtes Lernspiel nach dem Konzept des Österreichischen Alpenvereins. Alle Lageberichte sind erfunden. Go-Faktoren setzen in der Praxis Erfahrung voraus: Im Zweifel gelten die Limits aus Check 1. Es ersetzt weder Lawinenkurs noch aktuellen Lagebericht.</p>
+ <footer class="mute" style="border-top:1px solid var(--line);padding-top:14px"><h2 style="font-size:1rem">Impressum</h2><p>© 2026 Wetzlmair<br>Erstellt mit Claude (KI von Anthropic)</p><p><strong>Quellen:</strong> Österreichischer Alpenverein (Stop or Go©), bergundsteigen, almenrausch.at, SLF, wetterdienst.de<br><strong>Symbole:</strong> EAWS (avalanches.org)</p><p>Kein offizielles Produkt des Alpenvereins oder der EAWS.</p></footer>`);
+ b.onclick=neu;
 }
-const head=(done)=>`<div class="top"><span>Hang ${i+1} von ${deck.length}</span><span>${pts()} Punkte</span></div><div class="bar"><i style="width:${(i+done)/deck.length*100}%"></i></div>`;
+const head=(done)=>`<div class="top"><span>Hang ${i+1} von ${deck.length}</span><span>${pts()} Punkte</span><button type="button" class="re" onclick="restart(this)">Neu starten</button></div><div class="bar"><i style="width:${(i+done)/deck.length*100}%"></i></div>`;
 const radios=(n,o,c="")=>`<div class="opts ${c}">${o.map(([v,t])=>`<label><input type="radio" name="${n}" value="${v}"><span>${t}</span></label>`).join("")}</div>`;
 function play(){
  const s=deck[i];
